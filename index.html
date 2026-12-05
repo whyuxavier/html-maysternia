@@ -46,6 +46,8 @@ button{cursor:pointer}
 .hero-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px;max-width:500px}
 .mcard{display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-align:left;padding:18px;border-radius:14px;background:var(--panel);border:1px solid var(--line);color:var(--text);transition:border-color .15s,transform .15s}
 .mcard:hover{border-color:var(--accent);transform:translateY(-2px)}
+#modalBody label.ch{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:8px;margin:6px 0;text-align:left;font-size:inherit}
+#modalBody label.ch input[type=radio]{width:auto;margin:0;flex:none}
 .mc-ic{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:var(--panel2);color:var(--accent)}
 .mcard b{font-size:17px;color:var(--heading)}
 .mcard small{color:var(--muted);font-size:13.5px;line-height:1.45}
@@ -155,13 +157,11 @@ button{cursor:pointer}
 .tab .x{background:none;border:none;color:var(--muted);padding:0 2px;display:grid;place-items:center}
 .tab .x:hover{color:var(--danger)}
 .editor-wrap{position:relative;flex:1;display:flex;min-height:0;background:var(--code-bg);overflow:hidden}
-#codeArea{flex:1;width:100%;min-height:300px;border:none;margin:0;background:transparent;color:var(--code-text);padding:12px;font-family:ui-monospace,Consolas,monospace;font-size:var(--fs);line-height:1.5;resize:none;tab-size:2;outline:none}
-.mirror{position:absolute;top:0;left:0;z-index:1;color:transparent;pointer-events:none;white-space:pre-wrap;word-wrap:break-word;box-sizing:border-box}
-:root{--c-tag:#ff8fb1;--c-prop:#c4a7ff}
-[data-theme="light"]{--c-tag:#c2397f;--c-prop:#7a4fd0}
-/* кольори команд — як у курсі веб-програмування */
-.ut-tag{text-decoration:underline;text-decoration-color:var(--c-tag);text-decoration-thickness:2px;text-underline-offset:4px}
-.ut-prop{text-decoration:underline;text-decoration-color:var(--c-prop);text-decoration-thickness:2px;text-underline-offset:4px}
+#codeArea{flex:1;width:100%;min-height:300px;border:none;margin:0;background:transparent;color:transparent;caret-color:var(--code-text);padding:12px;font-family:ui-monospace,Consolas,monospace;font-size:var(--fs);line-height:1.5;resize:none;tab-size:2;outline:none}
+.mirror{position:absolute;top:0;left:0;z-index:1;color:var(--code-text);pointer-events:none;white-space:pre-wrap;word-wrap:break-word;box-sizing:border-box}
+:root{--c-k:#c4a7ff;--c-t:#ff8fb1;--c-a:#ffb86c;--c-s:#8fd9a8;--c-c:#7a7f90;--c-n:#ffb86c;--c-f:#82aaff;--c-o:#5ed4c8;--c-p:#82aaff}
+[data-theme="light"]{--c-k:#7a4fd0;--c-t:#c2397f;--c-a:#a85d12;--c-s:#2a8450;--c-c:#8a8aa0;--c-n:#b5651d;--c-f:#2f6fc0;--c-o:#16897f;--c-p:#2f6fc0}
+.hl-k{color:var(--c-k)}.hl-t{color:var(--c-t)}.hl-a{color:var(--c-a)}.hl-s{color:var(--c-s)}.hl-c{color:var(--c-c);font-style:italic}.hl-n{color:var(--c-n)}.hl-f{color:var(--c-f)}.hl-o{color:var(--c-o)}.hl-p{color:var(--c-p)}
 .hex-pop{position:absolute;z-index:6;width:15px;height:15px;border-radius:4px;border:1px solid rgba(255,255,255,.85);box-shadow:0 0 0 1px rgba(0,0,0,.45);padding:0;cursor:pointer}
 .hex-pop:hover{transform:scale(1.15)}
 .hints{position:absolute;z-index:5;margin:0;padding:4px;list-style:none;background:var(--code-bg);border:1px solid var(--accent);border-radius:8px;max-height:220px;overflow:auto;min-width:200px;font-family:ui-monospace,Consolas,monospace;font-size:13px}
@@ -809,8 +809,11 @@ img {
     if (active === p) active = openTabs[openTabs.length - 1] || 'index.html';
     renderTabs(); renderTree(); renderEditor(); save();
   }
-  function templateFor(ext, name){
-    if (ext === '.html') return `<!DOCTYPE html>\n<html lang="uk">\n<head>\n  <meta charset="UTF-8">\n  <title>${name}</title>\n</head>\n<body>\n  \n</body>\n</html>\n`;
+  function templateFor(ext, name, dir = ''){
+    if (ext === '.html') {
+      const up = dir ? '../'.repeat(dir.split('/').length) : '';
+      return `<!DOCTYPE html>\n<html lang="uk">\n<head>\n  <meta charset="UTF-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1">\n  <title>${name}</title>\n  <link rel="stylesheet" href="${up}css/style.css">\n</head>\n<body>\n\n  \n\n</body>\n</html>\n`;
+    }
     if (ext === '.css') return '/* стилі */\n';
     if (ext === '.js') return '// код\n';
     return '';
@@ -862,7 +865,7 @@ img {
         if (!validName(name)) { toast('Назва: лише латинські літери, цифри, - і _'); return false; }
         const path = (dir ? dir + '/' : '') + name + ext;
         if (proj.files[path] !== undefined) { toast('Такий файл уже є'); return false; }
-        proj.files[path] = templateFor(ext, name);
+        proj.files[path] = templateFor(ext, name, dir);
         openFile(path); renderTree();
         return true;
       });
@@ -1024,30 +1027,51 @@ img {
   const LAYER_PROPS = ['fontFamily','fontSize','fontWeight','lineHeight','letterSpacing','paddingTop','paddingRight','paddingBottom','paddingLeft','borderTopWidth','borderLeftWidth','tabSize'];
   const HEX_RE = /#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3})(?![\w-])/g;
   const pick6 = h => { let x = h.slice(1); if (x.length === 3) x = x.split('').map(c => c + c).join(''); return '#' + x.slice(0, 6).toLowerCase(); };
-  // command names that get a coloured underline: HTML tags, CSS properties inside a rule
-  function commandTokens(text, lang){
-    const toks = [];
-    if (lang === 'html') for (const m of text.matchAll(/<\/?([a-zA-Z][\w-]*)/g)) { const s = m.index + m[0].length - m[1].length; toks.push({s, e: s + m[1].length, cls:'ut-tag'}); }
-    if (lang === 'css') {
-      let depth = 0; const re = /[{}]|([a-zA-Z-]+)(?=\s*:)/g; let m;
-      while ((m = re.exec(text))) {
-        if (m[0] === '{') depth++;
-        else if (m[0] === '}') depth = Math.max(0, depth - 1);
-        else if (depth > 0) toks.push({s: m.index, e: m.index + m[1].length, cls:'ut-prop'});
-      }
-    }
-    return toks.sort((a, b) => a.s - b.s);
+  // подсвітка синтаксису: теги, атрибути, рядки, властивості, функції — кожне своїм кольором (як у курсі веб-програмування)
+  const HE = x => x.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const HW = (c, x) => '<span class="hl-' + c + '">' + HE(x) + '</span>';
+  function hlHtml(src){
+    return src.replace(/(<!--[\s\S]*?(?:-->|$))|(<\/?[A-Za-z!][^>]*>?)|([^<]+|<)/g, (m, c, t, x) => {
+      if (c) return HW('c', c);
+      if (!t) return HE(x);
+      const p = t.match(/^(<\/?!?)([\w-]*)([\s\S]*?)(\/?>?)$/);
+      const at = p[3].replace(/([^\s=]+)(\s*=\s*)?("[^"]*"|'[^']*'|[^\s"']+)?/g, (q, n, eq, v) => HW('a', n) + (eq ? HE(eq) : '') + (v ? HW('s', v) : ''));
+      return HE(p[1]) + HW('t', p[2]) + at + HE(p[4]);
+    });
+  }
+  function hlCss(src){
+    let d = 0;
+    return src.replace(/(\/\*[\s\S]*?(?:\*\/|$))|("[^"\n]*"?|'[^'\n]*'?)|(@[\w-]+)|(#[0-9a-fA-F]{3,8}\b)|(-?\d*\.?\d+(?:px|em|rem|%|s|ms|vh|vw|deg|fr)?)|([{}])|([.#][\w-]+)|(:{1,2}[A-Za-z-][\w-]*)|([\w-]+)(?=\s*:)|([A-Za-z_-][\w-]*)|([\s\S])/g,
+      (m, c, st, at, hx, n, br, sel, ps, pr, w) => {
+        if (c) return HW('c', m); if (st) return HW('s', m); if (at) return HW('k', m); if (hx || n) return HW('n', m);
+        if (br) { d += m === '{' ? 1 : -1; return HE(m); }
+        if (sel) return d ? HE(m) : HW('f', m);
+        if (ps) return d ? HE(m) : HW('k', m);
+        if (pr) return d ? HW('p', m) : HW('t', m);
+        if (w) return d ? HE(m) : HW('t', m);
+        return HE(m);
+      });
+  }
+  const JK = /^(?:const|let|var|function|return|if|else|for|while|new|this|true|false|null|undefined|break|continue|of|in|typeof)$/;
+  const JB = /^(?:document|console|window|Math|Number|String|Array|Date|JSON)$/;
+  function hlJs(src){
+    return src.replace(/(\/\/[^\n]*|\/\*[\s\S]*?(?:\*\/|$))|("(?:[^"\\\n]|\\.)*"?|'(?:[^'\\\n]|\\.)*'?|`(?:[^`\\]|\\.)*`?)|(\b\d+\.?\d*\b)|(\.\s*[A-Za-z_$][\w$]*)|([A-Za-z_$][\w$]*)|([\s\S])/g,
+      (m, c, st, n, pr, w, o, off, str) => {
+        if (c) return HW('c', m); if (st) return HW('s', m); if (n) return HW('n', m);
+        const call = /^\s*\(/.test(str.slice(off + m.length));
+        if (pr) { const nm = m.match(/[A-Za-z_$][\w$]*$/)[0]; return HE(m.slice(0, m.length - nm.length)) + HW(call ? 'f' : 'p', nm); }
+        if (w) return JK.test(m) ? HW('k', m) : JB.test(m) ? HW('o', m) : call ? HW('f', m) : HE(m);
+        return HE(m);
+      });
   }
   function paintCommands(){
     const text = ta.value;
-    const toks = (!active || isImage(active)) ? [] : commandTokens(text, fileLang(active));
-    let html = '', pos = 0;
-    toks.forEach(t => { if (t.s < pos) return; html += esc(text.slice(pos, t.s)) + `<span class="${t.cls}">${esc(text.slice(t.s, t.e))}</span>`; pos = t.e; });
-    html += esc(text.slice(pos)) + '​';
+    const lang = (!active || isImage(active)) ? 'txt' : fileLang(active);
+    const html = lang === 'html' ? hlHtml(text) : lang === 'css' ? hlCss(text) : lang === 'js' ? hlJs(text) : HE(text);
     const cs = getComputedStyle(ta);
     LAYER_PROPS.forEach(k => mirror.style[k] = cs[k]);
     mirror.style.width = ta.offsetWidth + 'px';
-    mirror.innerHTML = html;
+    mirror.innerHTML = html + '​';
     mirror.style.transform = `translate(${-ta.scrollLeft}px, ${-ta.scrollTop}px)`;
   }
   // the hex code under the caret, if any
@@ -1297,7 +1321,7 @@ img {
   // ---------- events: modes, start, palette ----------
   function setMode(m){
     if (m === 'both') m = 'constructor';
-    settings.lastMode = m; saveSettings();
+    settings.lastMode = m; settings.inWs = true; saveSettings();
     document.body.classList.remove('on-start');
     $('#start').hidden = true;
     $('#workspace').hidden = false;
@@ -1307,13 +1331,29 @@ img {
   }
   function showStart(){
     closeMenus();
+    settings.inWs = false; saveSettings();
     document.body.classList.add('on-start');
     $('#start').hidden = false;
     $('#workspace').hidden = true;
     renderStart();
   }
   document.querySelectorAll('.modes button').forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
-  document.querySelectorAll('[data-start]').forEach(b => b.addEventListener('click', () => setMode(b.dataset.start)));
+  // з головної: спершу питаємо, новий проєкт чи шаблон «Мій сайт»; «Продовжити» лишається прямим переходом
+  function startDialog(mode){
+    askModal('Почати роботу', `
+      <label class="ch"><input type="radio" name="sKind" value="new" checked> Новий проєкт</label>
+      <label>Назва проєкту<input id="mName" value="Мій сайт"></label>
+      <label class="ch"><input type="radio" name="sKind" value="tpl"> Шаблон «Мій сайт»</label>`, 'Почати', body => {
+      const kind = body.querySelector('input[name=sKind]:checked').value;
+      const name = kind === 'tpl' ? 'Мій сайт' : (body.querySelector('#mName').value.trim() || 'Мій сайт');
+      const p = defaultProject(name);
+      db.projects[p.id] = p;
+      switchProject(p.id);
+      setMode(mode);
+      return true;
+    });
+  }
+  document.querySelectorAll('[data-start]').forEach(b => b.addEventListener('click', () => startDialog(b.dataset.start)));
   $('#homeBtn').addEventListener('click', showStart);
   $('#hCont').addEventListener('click', () => setMode(settings.lastMode || 'constructor'));
   $('#recent').addEventListener('click', e => {
@@ -1498,6 +1538,8 @@ img {
   proj.dirs = proj.dirs || [];
   restoreUi();
   applySettings();
+  // після Ctrl-R лишаємося там, де були: у конструкторі чи в коді, з відкритим файлом
+  if (!imported && settings.inWs) setMode(settings.lastMode || 'constructor');
   items = parseBody(getIndex());
   renderMenus();
   renderStart();
