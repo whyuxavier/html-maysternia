@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="uk" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HTML Майстерня</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f1419'/%3E%3Cpath d='M9 10l-5 6 5 6M23 10l5 6-5 6M18 8l-4 16' stroke='%2358d6a6' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#0f1419;--panel:#161c24;--panel2:#1c2530;--line:#26303c;--text:#d6deeb;--muted:#7d8a9c;--accent:#58d6a6;--blue:#7aa2f7;--danger:#ff6b81;--code-bg:#0b1015;--code-text:#cfe3ff;--heading:#fff;--fs:14px}
+[data-theme="light"]{--bg:#f3f5f9;--panel:#ffffff;--panel2:#eef2f7;--line:#d6dde8;--text:#1d2530;--muted:#66717f;--accent:#1fa77a;--code-bg:#fbfcfe;--code-text:#1d2530;--heading:#1d2530}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.ic{width:18px;height:18px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ic.sm{width:15px;height:15px}
+
+/* header */
+.top{height:56px;display:flex;align-items:center;gap:16px;padding:0 16px;background:var(--panel);border-bottom:1px solid var(--line)}
+.logo{background:none;border:none;display:flex;align-items:center;gap:8px;font-weight:700;color:var(--heading);font-size:16px;padding:6px}
+.logo-mark{font-family:ui-monospace,Consolas,monospace;color:var(--accent)}
+.modes{display:flex;margin:0 auto;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:3px}
+.modes button{display:flex;align-items:center;gap:6px;background:none;border:none;padding:6px 14px;border-radius:7px;color:var(--muted)}
+.modes button[aria-pressed="true"]{background:var(--accent);color:#0b1714;font-weight:600}
+.on-start .modes{visibility:hidden}
+.top-actions{display:flex;gap:8px;align-items:center}
+.ib{width:40px;height:36px;background:var(--panel2);border:1px solid var(--line);border-radius:8px;display:grid;place-items:center;color:var(--text);padding:0}
+.ib:hover{border-color:var(--accent)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 16px;color:var(--text)}
+.btn:hover{border-color:var(--accent)}
+.btn.pr{background:var(--accent);color:#0b1714;border-color:transparent;font-weight:600}
+.btn.pr:hover{filter:brightness(1.08)}
+.btn.sm{padding:5px 9px;font-size:13px;border-radius:8px}
+
+/* start screen */
+.start{position:relative;overflow:hidden;min-height:calc(100vh - 56px)}
+.start::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(88,214,166,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(88,214,166,.08) 1px,transparent 1px);background-size:32px 32px;-webkit-mask-image:radial-gradient(ellipse at center top,#000 25%,transparent 75%);mask-image:radial-gradient(ellipse at center top,#000 25%,transparent 75%)}
+.hero{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center;max-width:1100px;width:100%;margin:0 auto;padding:40px 24px 16px}
+.hero h1{font-size:44px;margin:0 0 12px;line-height:1.1;color:var(--heading)}
+.hero p{color:var(--muted);font-size:18px;line-height:1.55;max-width:460px;margin:0}
+.hero-buttons{display:flex;gap:12px;margin-top:24px;flex-wrap:wrap}
+.hero-buttons .btn{padding:11px 18px;font-weight:600}
+.hero-art{width:100%;max-width:460px;height:auto;justify-self:center}
+.ln{opacity:0;animation:fadeIn .5s ease forwards;animation-delay:var(--d,0s)}
+@keyframes fadeIn{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.ln{opacity:1;animation:none}}
+#recentBox{position:relative;max-width:1100px;margin:0 auto;padding:8px 24px 40px}
+#recentBox h2{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0 0 12px}
+.recent-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.rcard{display:flex;align-items:flex-start;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;cursor:pointer;text-align:left;color:var(--text)}
+.rcard:hover{border-color:var(--accent)}
+.rcard .ic{color:var(--accent);margin-top:2px}
+.rcard b{display:block;margin-bottom:4px}
+.rcard span{color:var(--muted);font-size:13px}
+.recent-empty{color:var(--muted)}
+
+/* workspace */
+.ws-wrap{display:flex;flex-direction:column;height:calc(100vh - 56px)}
+.menubar{display:flex;gap:2px;align-items:center;height:36px;padding:0 8px;background:var(--panel);border-bottom:1px solid var(--line);position:relative;z-index:10;flex-shrink:0}
+.mb{position:relative}
+.mbb{background:none;border:none;padding:6px 11px;border-radius:6px;color:var(--muted)}
+.mbb:hover,.mbb.open{color:var(--text);background:var(--panel2)}
+.mdrop{position:absolute;top:100%;left:0;min-width:280px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:6px;box-shadow:0 12px 30px rgba(0,0,0,.35);display:flex;flex-direction:column;gap:2px}
+.mi{display:flex;align-items:center;gap:10px;background:none;border:none;padding:8px 10px;border-radius:7px;text-align:left;color:var(--text);text-decoration:none;width:100%}
+.mi:hover{background:var(--line)}
+.mi kbd{margin-left:auto;font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--muted)}
+.workspace{flex:1;min-height:0;display:grid}
+.m-constructor{grid-template-columns:240px 1fr 280px}
+.m-constructor #paneEdit,.m-constructor #panePreview{display:none}
+.m-both{grid-template-columns:240px 1fr 1fr}
+.m-both #paneProps,.m-both #panePreview{display:none}
+.m-code{grid-template-columns:240px 1fr 1fr}
+.m-code #paneCanvas,.m-code #paneProps{display:none}
+.m-code .blocks-only{display:none}
+.pane{background:var(--panel);border-right:1px solid var(--line);overflow:auto;padding:12px;min-width:0;display:flex;flex-direction:column;gap:10px}
+.pane:last-child{border-right:none}
+.pane-title,.pane h3,.props h4{margin:0;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600;display:flex;align-items:center;gap:6px}
+.block{display:flex;flex-direction:column;gap:8px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.block:last-child{border-bottom:none}
+.row{display:flex;gap:6px;flex-wrap:wrap}
+.row select{flex:1;background:var(--code-bg);border:1px solid var(--line);border-radius:8px;padding:7px;min-width:0}
+.palette{display:grid;gap:6px}
+.palette button{display:flex;align-items:center;gap:10px;text-align:left;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:9px 12px;color:var(--text)}
+.palette button:hover{border-color:var(--accent)}
+.pal-foot{display:flex;gap:6px}
+.pal-foot button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;background:none;border:1px solid var(--line);border-radius:8px;padding:6px;color:var(--muted);font-size:13px}
+.pal-foot button:hover{color:var(--text);border-color:var(--accent)}
+.structure{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.structure li{display:flex;gap:4px;align-items:center;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:4px}
+.structure li.on{border-color:var(--accent)}
+.structure .muted{padding:6px;border:none;background:none}
+.srow{flex:1;text-align:left;background:none;border:none;padding:6px;min-width:0}
+.acts{display:flex}
+.acts button{background:none;border:none;color:var(--muted);padding:4px 6px;border-radius:6px}
+.acts button:hover{color:var(--text);background:var(--line)}
+.acts button[data-del]:hover{color:var(--danger)}
+
+/* file tree */
+.tree{display:flex;flex-direction:column;gap:2px;max-height:280px;overflow:auto}
+.tree-row{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:4px 6px;border-radius:6px;font-size:14px}
+.tree-row[data-kind="file"]{cursor:pointer}
+.tree-row:hover{background:var(--panel2)}
+.tree-row.on{background:var(--panel2);color:var(--accent)}
+.t-name{display:flex;align-items:center;gap:6px;overflow:hidden;min-width:0}
+.t-name span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.t-acts{display:flex;opacity:.45}
+.tree-row:hover .t-acts{opacity:1}
+.t-acts button{background:none;border:none;color:var(--muted);padding:2px 4px;display:grid;place-items:center}
+.t-acts button:hover{color:var(--text)}
+.t-acts button[data-rm]:hover{color:var(--danger)}
+.tree-row.drop{outline:1px dashed var(--accent)}
+
+/* canvas */
+.canvas-pane{padding:12px}
+.canvas-wrap{position:relative;flex:1}
+.canvas-host{min-height:300px;display:block}
+.empty{color:var(--muted);text-align:center;padding:24px;margin:0}
+.muted{color:var(--muted)}
+.props{display:flex;flex-direction:column}
+.props label,.modal label{display:flex;flex-direction:column;gap:4px;margin-bottom:12px;color:var(--muted);font-size:13px}
+.props input,.props select,.props textarea,.modal input,.modal select{background:var(--code-bg);border:1px solid var(--line);border-radius:8px;padding:8px;color:var(--text)}
+.props input[type=color]{height:38px;padding:2px}
+.modal p{line-height:1.55;margin:0 0 10px}
+.modal ul{padding-left:18px;margin:0 0 10px;line-height:1.6}
+.modal kbd{font-family:ui-monospace,Consolas,monospace;background:var(--panel2);border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-size:12px}
+
+/* editor */
+.editor-pane{padding:0;gap:0}
+.tabs-bar{display:flex;overflow-x:auto;background:var(--panel2);border-bottom:1px solid var(--line);flex-shrink:0}
+.tab{display:flex;align-items:center;gap:6px;padding:8px 10px 8px 12px;border-right:1px solid var(--line);color:var(--muted);white-space:nowrap;cursor:pointer}
+.tab.on{color:var(--text);background:var(--panel);box-shadow:inset 0 2px 0 var(--accent)}
+.tab .x{background:none;border:none;color:var(--muted);padding:0 2px;display:grid;place-items:center}
+.tab .x:hover{color:var(--danger)}
+.editor-wrap{position:relative;flex:1;display:flex;min-height:0}
+#codeArea{flex:1;width:100%;min-height:300px;border:none;margin:0;background:var(--code-bg);color:var(--code-text);padding:12px;font-family:ui-monospace,Consolas,monospace;font-size:var(--fs);line-height:1.5;resize:none;tab-size:2;outline:none}
+.mirror{position:absolute;top:0;left:0;visibility:hidden;pointer-events:none;overflow:hidden;white-space:pre-wrap;word-wrap:break-word;box-sizing:border-box}
+.hints{position:absolute;z-index:5;margin:0;padding:4px;list-style:none;background:var(--code-bg);border:1px solid var(--accent);border-radius:8px;max-height:220px;overflow:auto;min-width:200px;font-family:ui-monospace,Consolas,monospace;font-size:13px}
+.hints li{padding:4px 8px;border-radius:5px;cursor:pointer;color:var(--code-text)}
+.hints li.on{background:var(--accent);color:#0b1714}
+#preview{flex:1;min-height:300px;width:100%;border:none;background:#fff}
+#panePreview{padding:0;gap:0}
+
+/* console */
+.console{height:170px;display:flex;flex-direction:column;border-top:1px solid var(--line);background:var(--code-bg);flex-shrink:0}
+.console.closed{height:auto}
+.console-bar{display:flex;gap:12px;align-items:center;padding:4px 10px;border-bottom:1px solid var(--line);background:var(--panel)}
+.console.closed .console-bar{border-bottom:none}
+.link-btn{background:none;border:none;color:var(--muted);font-size:13px;padding:2px 4px;display:flex;align-items:center;gap:6px}
+.link-btn:hover{color:var(--text)}
+.console-log{flex:1;overflow:auto;padding:6px 10px;font-family:ui-monospace,Consolas,monospace;font-size:13px;white-space:pre-wrap}
+.console.closed .console-log{display:none}
+.log{padding:2px 0;border-bottom:1px dashed var(--line);color:var(--code-text)}
+.log.error{color:var(--danger)}
+.log.warn{color:#ffb86c}
+
+/* drawer and modal */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:20}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(340px,90vw);background:var(--panel);border-left:1px solid var(--line);padding:18px;overflow:auto;transform:translateX(100%);transition:transform .25s;z-index:30}
+.drawer.open{transform:none}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.drawer h4{margin:18px 0 6px;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.drawer p{color:var(--text);line-height:1.5;margin:0 0 6px}
+.gh{margin-top:18px}
+.modal-back{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;z-index:50}
+.modal{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;width:min(420px,92vw);max-height:88vh;overflow:auto}
+.modal h3{margin:0 0 14px;font-size:17px;color:var(--heading);text-transform:none;letter-spacing:0}
+.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:6px}
+.toast{position:fixed;left:50%;bottom:190px;transform:translateX(-50%);background:var(--panel2);border:1px solid var(--accent);border-radius:10px;padding:10px 16px;z-index:60;color:var(--text)}
+
+/* mobile */
+@media (max-width:820px){
+  .top{flex-wrap:wrap;height:auto;padding:8px 12px;gap:8px}
+  .modes{order:3;width:100%}
+  .modes button{flex:1;justify-content:center}
+  .hero{grid-template-columns:1fr;padding:28px 16px}
+  .hero h1{font-size:34px}
+  .ws-wrap{height:auto}
+  .workspace{grid-template-columns:1fr !important}
+  .pane{min-height:340px;border-right:none;border-bottom:1px solid var(--line)}
+  .toast{bottom:20px}
+}
+</style>
+</head>
+<body class="on-start">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+ <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+ <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+ <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15V4M7 9l5-5 5 5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></symbol>
+ <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></symbol>
+ <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></symbol>
+ <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+ <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 5v14l12-7z" style="fill:currentColor;stroke:none"/></symbol>
+ <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
+ <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></symbol>
+ <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></symbol>
+ <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+ <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+ <symbol id="i-type" viewBox="0 0 24 24"><path d="M4 7V5h16v2M12 5v14M9 19h6"/></symbol>
+ <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M14 4l-4 16"/></symbol>
+ <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M13 15h4"/></symbol>
+ <symbol id="i-blocks" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+ <symbol id="i-split" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16"/></symbol>
+ <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+ <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></symbol>
+ <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></symbol>
+ <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></symbol>
+ <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+ <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.3l1.1-6.2L3 9.7l6.2-.9z" style="fill:currentColor"/></symbol>
+ <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+ <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+ <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></symbol>
+ <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+</svg>
+
+<header class="top">
+  <button class="logo" id="homeBtn" title="На головну"><span class="logo-mark">&lt;/&gt;</span> HTML Майстерня</button>
+  <div class="modes" role="group" aria-label="Режим роботи">
+    <button data-mode="constructor" aria-pressed="false"><svg class="ic sm"><use href="#i-blocks"/></svg>Конструктор</button>
+    <button data-mode="both" aria-pressed="false"><svg class="ic sm"><use href="#i-split"/></svg>Сайт і код</button>
+    <button data-mode="code" aria-pressed="false"><svg class="ic sm"><use href="#i-code"/></svg>Код</button>
+  </div>
+  <div class="top-actions">
+    <button class="ib" id="saveHead" title="Зберегти index.html (Ctrl+S)" aria-label="Зберегти index.html"><svg class="ic"><use href="#i-download"/></svg></button>
+    <button class="ib" id="menuBtn" aria-label="Панель керування" title="Панель керування" aria-expanded="false"><svg class="ic"><use href="#i-menu"/></svg></button>
+  </div>
+</header>
+
+<section class="start" id="start">
+  <div class="hero">
+    <div class="hero-text">
+      <h1>HTML Майстерня</h1>
+      <p>Склади сторінку з готових блоків або напиши HTML, CSS і JavaScript. Результат видно одразу.</p>
+      <div class="hero-buttons">
+        <button class="btn pr" data-start="constructor"><svg class="ic"><use href="#i-blocks"/></svg>Конструктор</button>
+        <button class="btn" data-start="code"><svg class="ic"><use href="#i-code"/></svg>Код</button>
+        <button class="btn" id="hCont" hidden><svg class="ic"><use href="#i-clock"/></svg><span id="hContT">Продовжити роботу</span></button>
+      </div>
+    </div>
+    <svg class="hero-art" viewBox="0 0 420 300" role="img" aria-label="Редактор коду і готова сторінка поруч">
+      <defs>
+        <linearGradient id="heroG" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#58d6a6"/>
+          <stop offset="1" stop-color="#7aa2f7"/>
+        </linearGradient>
+      </defs>
+      <rect x="8" y="24" width="244" height="262" rx="12" fill="#161c24" stroke="#26303c"/>
+      <circle cx="26" cy="42" r="5" fill="#ff6b81"/>
+      <circle cx="42" cy="42" r="5" fill="#ffb86c"/>
+      <circle cx="58" cy="42" r="5" fill="#58d6a6"/>
+      <g font-family="ui-monospace,Consolas,monospace" font-size="13">
+        <text class="ln" style="--d:.2s" x="24" y="88"><tspan fill="#7aa2f7">&lt;section&gt;</tspan></text>
+        <text class="ln" style="--d:.5s" x="36" y="114"><tspan fill="#7aa2f7">&lt;h1&gt;</tspan><tspan fill="#d6deeb">Привіт!</tspan><tspan fill="#7aa2f7">&lt;/h1&gt;</tspan></text>
+        <text class="ln" style="--d:.8s" x="36" y="140"><tspan fill="#7aa2f7">&lt;p&gt;</tspan><tspan fill="#d6deeb">Мій перший сайт</tspan><tspan fill="#7aa2f7">&lt;/p&gt;</tspan></text>
+        <text class="ln" style="--d:1.1s" x="36" y="166"><tspan fill="#7aa2f7">&lt;a class="btn"&gt;</tspan><tspan fill="#d6deeb">Далі</tspan><tspan fill="#7aa2f7">&lt;/a&gt;</tspan></text>
+        <text class="ln" style="--d:1.4s" x="24" y="192"><tspan fill="#7aa2f7">&lt;/section&gt;</tspan></text>
+      </g>
+      <g class="ln" style="--d:1.2s">
+        <rect x="264" y="24" width="148" height="262" rx="12" fill="#f4f7fb"/>
+        <rect x="280" y="50" width="116" height="20" rx="4" fill="#1a1a1a"/>
+        <rect x="280" y="82" width="100" height="10" rx="3" fill="#9aa6b8"/>
+        <rect x="280" y="100" width="84" height="10" rx="3" fill="#9aa6b8"/>
+        <rect x="280" y="128" width="72" height="26" rx="7" fill="#58d6a6"/>
+        <rect x="280" y="170" width="116" height="78" rx="8" fill="url(#heroG)"/>
+      </g>
+    </svg>
+  </div>
+  <div id="recentBox">
+    <h2>Ваші проєкти</h2>
+    <div class="recent-grid" id="recent"></div>
+  </div>
+</section>
+
+<div class="ws-wrap" id="workspace" hidden>
+  <nav class="menubar" id="menubar" aria-label="Меню редактора"></nav>
+  <main class="workspace m-constructor" id="ws">
+    <aside class="pane" id="paneLeft">
+      <div class="block">
+        <div class="pane-title"><svg class="ic sm"><use href="#i-folder"/></svg>Проєкт</div>
+        <div class="row"><select id="projSel" title="Проєкт"></select></div>
+        <div class="row">
+          <button class="btn sm" id="projNew"><svg class="ic sm"><use href="#i-plus"/></svg>Проєкт</button>
+          <button class="btn sm" id="projRen"><svg class="ic sm"><use href="#i-pencil"/></svg>Назва</button>
+          <button class="btn sm" id="projDel"><svg class="ic sm"><use href="#i-trash"/></svg></button>
+        </div>
+      </div>
+      <div class="block">
+        <div class="pane-title"><svg class="ic sm"><use href="#i-file"/></svg>Файли</div>
+        <div class="row">
+          <button class="btn sm" id="fileNew"><svg class="ic sm"><use href="#i-plus"/></svg>Файл</button>
+          <button class="btn sm" id="dirNew"><svg class="ic sm"><use href="#i-folder"/></svg>Папка</button>
+        </div>
+        <div class="tree" id="tree" title="Перетягни сюди файли з комп'ютера"></div>
+      </div>
+      <div class="block blocks-only">
+        <div class="pane-title"><svg class="ic sm"><use href="#i-blocks"/></svg>Додати блок</div>
+        <div class="palette">
+          <button data-add="text"><svg class="ic"><use href="#i-type"/></svg>Заголовок і текст</button>
+          <button data-add="button"><svg class="ic"><use href="#i-link"/></svg>Кнопка і посилання</button>
+          <button data-add="image"><svg class="ic"><use href="#i-image"/></svg>Картинка</button>
+          <button data-add="card"><svg class="ic"><use href="#i-blocks"/></svg>Картка з фоном</button>
+        </div>
+        <div class="pane-title">Структура</div>
+        <ol class="structure" id="structure"></ol>
+        <div class="pal-foot">
+          <button data-act="sample"><svg class="ic sm"><use href="#i-file"/></svg>Приклад</button>
+          <button data-act="clear"><svg class="ic sm"><use href="#i-trash"/></svg>Очистити</button>
+        </div>
+      </div>
+    </aside>
+
+    <section class="pane canvas-pane" id="paneCanvas">
+      <div class="pane-title"><svg class="ic sm"><use href="#i-blocks"/></svg>Полотно</div>
+      <div class="canvas-wrap">
+        <p class="empty" id="emptyHint">Додай блок ліворуч, і він зʼявиться тут</p>
+        <div id="canvasHost" class="canvas-host"></div>
+      </div>
+    </section>
+
+    <aside class="pane" id="paneProps">
+      <div class="pane-title">Властивості</div>
+      <div id="props" class="props"></div>
+    </aside>
+
+    <section class="pane editor-pane" id="paneEdit">
+      <div class="tabs-bar" id="tabsBar"></div>
+      <div class="editor-wrap">
+        <textarea id="codeArea" spellcheck="false" aria-label="Редактор коду"></textarea>
+        <div class="mirror" id="mirror" aria-hidden="true"></div>
+        <ul class="hints" id="hints" hidden></ul>
+      </div>
+    </section>
+
+    <section class="pane" id="panePreview">
+      <iframe id="preview" title="Превʼю сайту" sandbox="allow-scripts allow-forms allow-popups"></iframe>
+    </section>
+  </main>
+
+  <section class="console closed" id="console">
+    <div class="console-bar">
+      <button class="link-btn" id="consoleToggle" aria-expanded="false"><svg class="ic sm"><use href="#i-terminal"/></svg><span>Консоль</span><svg class="ic sm"><use href="#i-chevron"/></svg></button>
+      <button class="link-btn" id="consoleClear"><svg class="ic sm"><use href="#i-trash"/></svg>Очистити</button>
+    </div>
+    <div class="console-log" id="consoleLog"></div>
+  </section>
+</div>
+
+<input type="file" id="filePick" multiple accept=".html,.htm,.css,.js,.txt,.md,.json,.svg,image/*" hidden>
+<input type="file" id="imgPick" accept="image/*" hidden>
+
+<div class="modal-back" id="modalBack" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <h3 id="modalTitle"></h3>
+    <div id="modalBody"></div>
+    <div class="modal-actions">
+      <button class="btn" id="modalCancel">Скасувати</button>
+      <button class="btn pr" id="modalOk">OK</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="overlay" hidden></div>
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer-head">
+    <strong>Панель керування</strong>
+    <button class="ib" id="closeMenu" aria-label="Закрити"><svg class="ic"><use href="#i-x"/></svg></button>
+  </div>
+  <div id="drawerBody"></div>
+  <a class="btn gh" href="https://github.com/whyuxavier/html-maysternia" target="_blank" rel="noopener"><svg class="ic"><use href="#i-star"/></svg>Зірочка на GitHub</a>
+</aside>
+
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  const KEY = 'htmlMaysternia.v2';
+  const OLD_KEY = 'htmlMaysternia.v1';
+  const SKEY = 'htmlMaysternia.settings';
+  const REPO = 'https://github.com/whyuxavier/html-maysternia';
+  const PLACEHOLDER = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='300'%3E%3Crect width='600' height='300' rx='16' fill='%23243041'/%3E%3C/svg%3E";
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const icon = (name, cls = 'ic') => `<svg class="${cls}"><use href="#i-${name}"/></svg>`;
+  const scopeCss = css => css.replace(/(^|[\s,}{;])(body|html)(?![\w-])/gi, '$1.site');
+  const filesWord = n => (n % 10 === 1 && n % 100 !== 11) ? 'файл' : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20)) ? 'файли' : 'файлів';
+
+  const DEF = {
+    text: () => ({type:'text', tag:'h2', text:'Заголовок'}),
+    button: () => ({type:'button', text:'Натисни мене', href:'#'}),
+    image: () => ({type:'image', src:PLACEHOLDER, alt:'Картинка'}),
+    card: () => ({type:'card', title:'Картка', text:'Короткий опис', color:'#e8f0ff'})
+  };
+  const NAMES = {text:'Текст', button:'Кнопка', image:'Картинка', card:'Картка', raw:'Код'};
+  const SAMPLE = () => [
+    {type:'text', tag:'h1', text:'Моя перша сторінка'},
+    {type:'text', tag:'p', text:'Тут може бути будь-який текст.'},
+    {type:'card', title:'Цікаво', text:'Картка з фоном і текстом', color:'#e8f0ff'},
+    {type:'button', text:'Далі', href:'#'}
+  ];
+  const DEFAULT_CSS = `body {
+  font-family: system-ui, sans-serif;
+  margin: 0;
+  padding: 24px;
+  background: #ffffff;
+  color: #1a1a1a;
+}
+
+.btn {
+  display: inline-block;
+  padding: 10px 18px;
+  background: #2b7cff;
+  color: #fff;
+  border-radius: 8px;
+  text-decoration: none;
+}
+
+.card {
+  padding: 16px;
+  border-radius: 12px;
+  margin: 12px 0;
+}
+
+img {
+  max-width: 100%;
+  border-radius: 8px;
+}`;
+  const DEFAULT_JS = '// Твій код JavaScript\nconsole.log("Сайт завантажено");\n';
+  const BASE_CANVAS_CSS = `
+.site{font-family:system-ui,sans-serif;color:#1a1a1a;background:#fff;padding:16px;border-radius:10px;min-height:200px;box-sizing:border-box}
+.cv-item{position:relative;border:2px dashed transparent;border-radius:8px;padding:2px;margin:2px 0;cursor:pointer}
+.cv-item:hover{border-color:#3b4a5c}
+.cv-item.sel{border:2px solid #58d6a6}`;
+
+  const VOID = new Set(['img','br','hr','input','meta','link']);
+  const HTML_TAGS = ['a','article','aside','audio','b','br','button','canvas','div','em','footer','form','h1','h2','h3','h4','header','hr','i','img','input','label','li','main','nav','ol','option','p','section','select','small','span','strong','table','td','textarea','th','tr','ul','video'];
+  const CSS_PROPS = ['align-items','background','background-color','border','border-radius','bottom','box-shadow','color','cursor','display','flex-direction','font-family','font-size','font-weight','gap','grid-template-columns','height','justify-content','left','line-height','margin','max-width','min-height','opacity','overflow','padding','position','right','text-align','top','transform','transition','width','z-index'];
+  const JS_HINTS = ['addEventListener(','alert(','const ','let ','function ','return ','if (','for (','console.log(','console.warn(','console.error(','document.body','document.createElement(','document.getElementById(','document.querySelector(','document.querySelectorAll(','innerHTML','textContent','classList.add(','classList.remove(','classList.toggle(','setTimeout(','setInterval(','Math.random(','Math.floor(','localStorage.getItem(','localStorage.setItem('];
+
+  // ---------- html <-> items ----------
+  function itemToHtml(it){
+    switch(it.type){
+      case 'text': return `<${it.tag} data-block="text">${it.text}</${it.tag}>`;
+      case 'button': return `<a class="btn" data-block="button" href="${esc(it.href)}">${it.text}</a>`;
+      case 'image': return `<img data-block="image" src="${esc(it.src)}" alt="${esc(it.alt)}">`;
+      case 'card': return `<div class="card" data-block="card" data-color="${esc(it.color)}" style="background:${esc(it.color)}"><h3>${it.title}</h3><p>${it.text}</p></div>`;
+      default: return it.html;
+    }
+  }
+  const itemsToHtml = list => list.map(itemToHtml).join('\n  ');
+
+  function parseBody(html){
+    const doc = new DOMParser().parseFromString(html, 'text/html');
+    const out = [];
+    doc.body.childNodes.forEach(n => {
+      if (n.nodeType === 3) { if (n.textContent.trim()) out.push({type:'raw', html:esc(n.textContent.trim())}); return; }
+      if (n.nodeType === 8) { out.push({type:'raw', html:`<!--${n.data}-->`}); return; }
+      if (n.nodeType !== 1 || n.tagName === 'SCRIPT') return;
+      const b = n.dataset.block;
+      const tag = n.tagName.toLowerCase();
+      if (b === 'text') out.push({type:'text', tag:['h1','h2','h3','p'].includes(tag) ? tag : 'p', text:n.innerHTML});
+      else if (b === 'button') out.push({type:'button', text:n.innerHTML, href:n.getAttribute('href') || '#'});
+      else if (b === 'image') out.push({type:'image', src:n.getAttribute('src') || '', alt:n.getAttribute('alt') || ''});
+      else if (b === 'card') out.push({type:'card', title:n.querySelector('h3')?.innerHTML || '', text:n.querySelector('p')?.innerHTML || '', color:n.dataset.color || '#e8f0ff'});
+      else out.push({type:'raw', html:n.outerHTML});
+    });
+    return out;
+  }
+  // rewrites only the blocks inside <body>; head, scripts and the rest stay as they are
+  function setBodyItems(html, list){
+    const bm = html.match(/<body[^>]*>/i);
+    const close = html.search(/<\/body>/i);
+    if (!bm || close < 0) return newIndexDoc(itemsToHtml(list));
+    const openEnd = bm.index + bm[0].length;
+    const inner = html.slice(openEnd, close);
+    const scripts = (inner.match(/<script[\s\S]*?<\/script>/gi) || []).join('\n  ');
+    return html.slice(0, openEnd) + '\n  ' + itemsToHtml(list) + (scripts ? '\n  ' + scripts : '') + '\n' + html.slice(close);
+  }
+  function newIndexDoc(body){
+    return `<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Мій сайт</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  ${body}
+  <script src="js/script.js"><\/script>
+</body>
+</html>
+`;
+  }
+
+  // ---------- state ----------
+  let db, proj, items = [], sel = -1, active = 'index.html', openTabs = ['index.html'];
+  let saveTimer, previewTimer, modalHandler = null, menuCmds = [];
+  let hint = {items:[], idx:0};
+  let settings = {theme:'dark', fs:14, hints:true, lastMode:'constructor'};
+  try { Object.assign(settings, JSON.parse(localStorage.getItem(SKEY)) || {}); } catch(e) {}
+
+  const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  function makeProject(name, files){ return {id:uid(), name, files, dirs:['css','js','img'], t:Date.now(), ui:{tabs:['index.html'], active:'index.html'}}; }
+  function defaultProject(name){
+    return makeProject(name, {
+      'index.html': setBodyItems(newIndexDoc(''), SAMPLE()),
+      'css/style.css': DEFAULT_CSS,
+      'js/script.js': DEFAULT_JS
+    });
+  }
+  function load(){
+    try { const d = JSON.parse(localStorage.getItem(KEY)); if (d && d.projects && Object.keys(d.projects).length) return d; } catch(e) {}
+    try {
+      const v1 = JSON.parse(localStorage.getItem(OLD_KEY));
+      if (v1 && typeof v1.html === 'string') {
+        const p = makeProject('Мій перший сайт', {
+          'index.html': setBodyItems(newIndexDoc(''), parseBody(v1.html)),
+          'css/style.css': v1.css ?? DEFAULT_CSS,
+          'js/script.js': v1.js ?? DEFAULT_JS
+        });
+        return {current:p.id, projects:{[p.id]:p}};
+      }
+    } catch(e) {}
+    return null;
+  }
+  function persist(){
+    proj.t = Date.now();
+    proj.ui = {tabs: openTabs.slice(), active};
+    db.projects[proj.id] = proj;
+    db.current = proj.id;
+    try { localStorage.setItem(KEY, JSON.stringify(db)); }
+    catch(e) { toast('Місця в браузері мало. Видали зайві картинки або файли'); }
+  }
+  function save(){ clearTimeout(saveTimer); saveTimer = setTimeout(persist, 300); }
+  function saveSettings(){ try { localStorage.setItem(SKEY, JSON.stringify(settings)); } catch(e) {} applySettings(); }
+  function applySettings(){
+    document.documentElement.dataset.theme = settings.theme;
+    document.documentElement.style.setProperty('--fs', settings.fs + 'px');
+  }
+  function toast(msg){
+    let t = $('#toast');
+    if (!t) { t = document.body.appendChild(Object.assign(document.createElement('div'), {id:'toast', className:'toast'})); }
+    t.textContent = msg; t.hidden = false;
+    clearTimeout(toast.t); toast.t = setTimeout(() => t.hidden = true, 2400);
+  }
+
+  const getIndex = () => proj.files['index.html'] || '';
+  const isImage = p => (proj.files[p] || '').startsWith('data:image/');
+  const fileLang = p => /\.html?$/i.test(p) ? 'html' : /\.css$/i.test(p) ? 'css' : /\.js$/i.test(p) ? 'js' : 'txt';
+  const resolveSrc = s => (s.startsWith('img/') && proj.files[s] !== undefined) ? proj.files[s] : s;
+  const fileCount = p => Object.keys(p.files).length;
+  function restoreUi(){
+    const ui = proj.ui || {};
+    openTabs = (ui.tabs || ['index.html']).filter(p => proj.files[p] !== undefined);
+    if (!openTabs.includes('index.html')) openTabs.unshift('index.html');
+    active = (ui.active && proj.files[ui.active] !== undefined) ? ui.active : 'index.html';
+  }
+
+  // ---------- rendering ----------
+  const host = $('#canvasHost');
+  const root = host.attachShadow({mode:'open'});
+  root.addEventListener('click', e => {
+    if (e.target.closest('a')) e.preventDefault();
+    const cv = e.target.closest('.cv-item');
+    if (cv) select(+cv.dataset.idx);
+  });
+
+  function renderCanvas(){
+    const css = Object.keys(proj.files).filter(p => /\.css$/i.test(p)).map(p => proj.files[p]).join('\n');
+    const shown = items.map((it, i) => {
+      const view = it.type === 'image' ? {...it, src:resolveSrc(it.src)} : it;
+      return `<div class="cv-item${i === sel ? ' sel' : ''}" data-idx="${i}">${itemToHtml(view)}</div>`;
+    }).join('');
+    root.innerHTML = `<style>${BASE_CANVAS_CSS}${scopeCss(css)}</style><div class="site">${shown}</div>`;
+    $('#emptyHint').hidden = items.length > 0;
+  }
+  function renderStructure(){
+    $('#structure').innerHTML = items.map((it, i) =>
+      `<li class="${i === sel ? 'on' : ''}"><button class="srow" data-sel="${i}">${i + 1}. ${NAMES[it.type] || 'Код'}</button><span class="acts"><button data-mv="${i}" data-dir="-1" title="Вгору">${icon('chevron')}</button><button data-mv="${i}" data-dir="1" title="Вниз">${icon('chevron')}</button><button data-del="${i}" title="Видалити">${icon('x','ic sm')}</button></span></li>`
+    ).join('') || '<li class="muted">Порожньо</li>';
+  }
+  function renderProps(){
+    const el = $('#props');
+    const it = items[sel];
+    if (!it) { el.innerHTML = '<p class="muted">Вибери блок на полотні або в структурі.</p>'; return; }
+    let f = '';
+    if (it.type === 'text') {
+      f = `<label>Тип<select data-f="tag">${['h1','h2','h3','p'].map(t =>
+        `<option value="${t}" ${t === it.tag ? 'selected' : ''}>${t === 'p' ? 'Абзац' : t.toUpperCase()}</option>`).join('')}</select></label>
+        <label>Текст (можна з тегами)<textarea data-f="text" rows="5">${esc(it.text)}</textarea></label>`;
+    } else if (it.type === 'button') {
+      f = `<label>Напис на кнопці<input data-f="text" value="${esc(it.text)}"></label>
+        <label>Посилання (адреса)<input data-f="href" value="${esc(it.href)}"></label>`;
+    } else if (it.type === 'image') {
+      const shown = it.src.startsWith('data:') ? '' : it.src;
+      f = `<label>Адреса картинки<input data-f="src" value="${esc(shown)}" placeholder="https://... або img/файл.png"></label>
+        <label>Або файл з комп'ютера (до 1 МБ)<input type="file" accept="image/*" data-file></label>
+        <label>Опис картинки (alt)<input data-f="alt" value="${esc(it.alt)}"></label>`;
+    } else if (it.type === 'card') {
+      f = `<label>Заголовок картки<input data-f="title" value="${esc(it.title)}"></label>
+        <label>Текст<textarea data-f="text" rows="4">${esc(it.text)}</textarea></label>
+        <label>Колір фону<input type="color" data-f="color" value="${esc(it.color)}"></label>`;
+    } else {
+      f = '<p class="muted">Це код, а не блок. Його можна змінити в редакторі коду.</p>';
+    }
+    el.innerHTML = `<h4>${NAMES[it.type] || 'Код'}</h4>${f}`;
+  }
+  function allDirs(){
+    const dirs = new Set(proj.dirs || []);
+    Object.keys(proj.files).forEach(p => { const parts = p.split('/'); for (let i = 1; i < parts.length; i++) dirs.add(parts.slice(0, i).join('/')); });
+    return [...dirs];
+  }
+  function renderTree(){
+    const entries = [...allDirs().map(p => ({p, dir:true})), ...Object.keys(proj.files).map(p => ({p, dir:false}))];
+    entries.sort((a, b) => a.p.localeCompare(b.p));
+    $('#tree').innerHTML = entries.map(e => {
+      const depth = e.p.split('/').length - 1;
+      const name = e.p.split('/').pop();
+      const kind = e.dir ? 'dir' : 'file';
+      const on = !e.dir && e.p === active ? ' on' : '';
+      const locked = e.p === 'index.html';
+      return `<div class="tree-row${on}" style="padding-left:${6 + depth * 14}px" data-path="${esc(e.p)}" data-kind="${kind}">
+        <span class="t-name">${icon(e.dir ? 'folder' : 'file', 'ic sm')}<span>${esc(name)}</span></span>
+        <span class="t-acts">${locked ? '' : `<button data-ren="${esc(e.p)}" title="Перейменувати">${icon('pencil','ic sm')}</button><button data-rm="${esc(e.p)}" title="Видалити">${icon('x','ic sm')}</button>`}</span>
+      </div>`;
+    }).join('');
+  }
+  function renderTabs(){
+    $('#tabsBar').innerHTML = openTabs.map(p =>
+      `<div class="tab${p === active ? ' on' : ''}" data-tab="${esc(p)}">${icon('file','ic sm')}<span>${esc(p)}</span>${p === 'index.html' ? '' : `<button class="x" data-close="${esc(p)}" aria-label="Закрити">${icon('x','ic sm')}</button>`}</div>`
+    ).join('');
+  }
+  function renderEditor(){
+    const ta = $('#codeArea');
+    if (proj.files[active] === undefined) active = 'index.html';
+    ta.readOnly = isImage(active);
+    const value = isImage(active) ? `Це картинка (${active}). Її можна замінити або видалити в дереві файлів.` : proj.files[active];
+    if (document.activeElement !== ta) ta.value = value;
+  }
+  function renderProjects(){
+    $('#projSel').innerHTML = Object.values(db.projects).map(p =>
+      `<option value="${p.id}" ${p.id === proj.id ? 'selected' : ''}>${esc(p.name)}</option>`).join('');
+  }
+  function renderStart(){
+    const list = Object.values(db.projects).sort((a, b) => (b.t || 0) - (a.t || 0));
+    $('#recent').innerHTML = list.map(p => {
+      const when = p.t ? new Date(p.t).toLocaleString('uk-UA', {day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'}) : 'ще не змінювали';
+      return `<button class="rcard" data-open="${p.id}">${icon('folder')}<span><b>${esc(p.name)}</b>${fileCount(p)} ${filesWord(fileCount(p))} · ${when}</span></button>`;
+    }).join('') || '<p class="recent-empty">Проєктів ще немає.</p>';
+    const cur = db.projects[db.current];
+    $('#hCont').hidden = !cur;
+    if (cur) $('#hContT').textContent = `Продовжити роботу · ${fileCount(cur)} ${filesWord(fileCount(cur))}`;
+  }
+  function renderAll(){
+    renderProjects(); renderTree(); renderTabs(); renderCanvas(); renderStructure(); renderProps(); renderEditor(); renderMenus(); schedulePreview();
+  }
+
+  // constructor changed the blocks: rewrite index.html from them
+  function commitItems(rerenderProps = true){
+    proj.files['index.html'] = setBodyItems(getIndex(), items);
+    if (active === 'index.html' && document.activeElement !== $('#codeArea')) $('#codeArea').value = proj.files['index.html'];
+    renderCanvas(); renderStructure();
+    if (rerenderProps) renderProps();
+    save(); schedulePreview();
+  }
+  function select(i){ sel = i; renderCanvas(); renderStructure(); renderProps(); }
+  function add(type){ items.push(DEF[type]()); sel = items.length - 1; commitItems(); }
+  function move(i, d){
+    const j = i + d;
+    if (j < 0 || j >= items.length) return;
+    [items[i], items[j]] = [items[j], items[i]];
+    sel = j; commitItems();
+  }
+  function del(i){ items.splice(i, 1); sel = -1; commitItems(); }
+
+  // ---------- files ----------
+  function openFile(p){
+    if (proj.files[p] === undefined) return;
+    if (!settings.lastMode || settings.lastMode === 'constructor') setMode('both');
+    if (!openTabs.includes(p)) openTabs.push(p);
+    active = p;
+    $('#codeArea').blur();
+    renderTabs(); renderTree(); renderEditor(); updateHintsOff(); save();
+  }
+  function closeTab(p){
+    if (p === 'index.html') return;
+    openTabs = openTabs.filter(x => x !== p);
+    if (active === p) active = openTabs[openTabs.length - 1] || 'index.html';
+    renderTabs(); renderTree(); renderEditor(); save();
+  }
+  function templateFor(ext, name){
+    if (ext === '.html') return `<!DOCTYPE html>\n<html lang="uk">\n<head>\n  <meta charset="UTF-8">\n  <title>${name}</title>\n</head>\n<body>\n  \n</body>\n</html>\n`;
+    if (ext === '.css') return '/* стилі */\n';
+    if (ext === '.js') return '// код\n';
+    return '';
+  }
+  const folderOptions = (current = '') => allDirs().sort().map(d => `<option value="${esc(d)}" ${d === current ? 'selected' : ''}>${esc(d)}</option>`).join('');
+  const validName = n => /^[A-Za-z0-9_-]+$/.test(n);
+  function uniquePath(dir, filename){
+    const clean = filename.replace(/[^\w.-]+/g, '_') || 'file';
+    const k = clean.lastIndexOf('.');
+    const base = k > 0 ? clean.slice(0, k) : clean;
+    const ext = k > 0 ? clean.slice(k) : '';
+    let p = dir + base + ext, n = 2;
+    while (proj.files[p] !== undefined) { p = dir + base + '_' + n + ext; n++; }
+    return p;
+  }
+  function ensureDir(d){ proj.dirs = proj.dirs || []; if (!proj.dirs.includes(d)) proj.dirs.push(d); }
+  function readAsText(file, cb){
+    if (file.size > 1024 * 1024) return toast('Файл більший за 1 МБ, візьми менший');
+    const r = new FileReader();
+    r.onload = () => cb(r.result);
+    r.readAsText(file);
+  }
+  function readAsImage(file, cb){
+    if (file.size > 1024 * 1024) return toast('Картинка більша за 1 МБ, візьми меншу');
+    const r = new FileReader();
+    r.onload = () => { ensureDir('img'); const path = uniquePath('img/', file.name); proj.files[path] = r.result; cb(path); };
+    r.readAsDataURL(file);
+  }
+  function importFile(file){
+    if (file.type.startsWith('image/')) return readAsImage(file, path => { renderTree(); save(); toast(`Додано ${path}`); });
+    readAsText(file, text => {
+      const path = uniquePath('', file.name);
+      proj.files[path] = text;
+      openFile(path); renderTree();
+    });
+  }
+
+  function newFileDialog(){
+    askModal('Новий файл', `
+      <label>Тип файлу<select id="mType">
+        <option value=".html">HTML (.html)</option><option value=".css">CSS (.css)</option>
+        <option value=".js">JavaScript (.js)</option><option value=".txt">Текст (.txt)</option></select></label>
+      <label>Назва (латиниця, цифри, - і _)<input id="mName" value="new"></label>
+      <label>Папка<select id="mDir"><option value="">корінь</option>${folderOptions()}</select></label>`,
+      'Створити', body => {
+        const name = body.querySelector('#mName').value.trim();
+        const ext = body.querySelector('#mType').value;
+        const dir = body.querySelector('#mDir').value;
+        if (!validName(name)) { toast('Назва: лише латинські літери, цифри, - і _'); return false; }
+        const path = (dir ? dir + '/' : '') + name + ext;
+        if (proj.files[path] !== undefined) { toast('Такий файл уже є'); return false; }
+        proj.files[path] = templateFor(ext, name);
+        openFile(path); renderTree();
+        return true;
+      });
+  }
+  function newFolderDialog(){
+    askModal('Нова папка', `
+      <label>Назва (латиниця, цифри, - і _)<input id="mName" value="assets"></label>
+      <label>Всередині папки<select id="mDir"><option value="">корінь</option>${folderOptions()}</select></label>`,
+      'Створити', body => {
+        const name = body.querySelector('#mName').value.trim();
+        const dir = body.querySelector('#mDir').value;
+        if (!validName(name)) { toast('Назва: лише латинські літери, цифри, - і _'); return false; }
+        ensureDir((dir ? dir + '/' : '') + name);
+        renderTree(); save();
+        return true;
+      });
+  }
+  function renameEntry(path, kind){
+    if (!path || path === 'index.html') return toast('index.html не перейменовується');
+    const oldName = path.split('/').pop();
+    askModal('Перейменувати', `<label>Нова назва<input id="mName" value="${esc(oldName)}"></label>`, 'Зберегти', body => {
+      const nn = body.querySelector('#mName').value.trim();
+      if (!nn || nn.includes('/')) { toast('Назва не може містити /'); return false; }
+      const parent = path.includes('/') ? path.slice(0, path.lastIndexOf('/') + 1) : '';
+      const target = parent + nn;
+      if (target === path) return true;
+      if (kind === 'dir') {
+        if (allDirs().includes(target) || proj.files[target] !== undefined) { toast('Така папка вже є'); return false; }
+        Object.keys(proj.files).filter(p => p.startsWith(path + '/')).forEach(p => {
+          proj.files[target + p.slice(path.length)] = proj.files[p]; delete proj.files[p];
+        });
+        proj.dirs = (proj.dirs || []).map(d => d === path ? target : d.startsWith(path + '/') ? target + d.slice(path.length) : d);
+        openTabs = openTabs.map(t => t.startsWith(path + '/') ? target + t.slice(path.length) : t);
+        if (active.startsWith(path + '/')) active = target + active.slice(path.length);
+      } else {
+        if (proj.files[target] !== undefined) { toast('Такий файл уже є'); return false; }
+        proj.files[target] = proj.files[path]; delete proj.files[path];
+        openTabs = openTabs.map(t => t === path ? target : t);
+        if (active === path) active = target;
+        // blocks that point at a renamed image follow it
+        proj.files['index.html'] = getIndex().split(`"${path}"`).join(`"${target}"`);
+        items = parseBody(getIndex());
+      }
+      save(); renderAll();
+      return true;
+    });
+  }
+  function removeEntry(path, kind){
+    if (!path || path === 'index.html') return;
+    if (!confirm(kind === 'dir' ? `Видалити папку «${path}» з усім вмістом?` : `Видалити файл «${path}»?`)) return;
+    if (kind === 'dir') {
+      Object.keys(proj.files).filter(p => p.startsWith(path + '/')).forEach(p => delete proj.files[p]);
+      proj.dirs = (proj.dirs || []).filter(d => d !== path && !d.startsWith(path + '/'));
+      openTabs = openTabs.filter(t => !t.startsWith(path + '/'));
+    } else {
+      delete proj.files[path];
+      openTabs = openTabs.filter(t => t !== path);
+    }
+    if (!openTabs.includes(active)) active = openTabs[openTabs.length - 1] || 'index.html';
+    save(); renderAll();
+  }
+  function exportIndex(){
+    const blob = new Blob([buildPreview().replace(CAPTURE, '')], {type:'text/html'});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'index.html';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    toast('Файл index.html збережено');
+  }
+
+  // ---------- projects ----------
+  function switchProject(id){
+    if (!db.projects[id]) return;
+    persist();
+    proj = db.projects[id];
+    restoreUi();
+    items = parseBody(getIndex()); sel = -1;
+    renderAll(); persist();
+  }
+  function newProjectDialog(){
+    askModal('Новий проєкт', `<label>Назва<input id="mName" value="Мій сайт"></label>`, 'Створити', body => {
+      const name = body.querySelector('#mName').value.trim() || 'Мій сайт';
+      const p = defaultProject(name);
+      db.projects[p.id] = p;
+      switchProject(p.id);
+      return true;
+    });
+  }
+  function renameProjectDialog(){
+    askModal('Назва проєкту', `<label>Назва<input id="mName" value="${esc(proj.name)}"></label>`, 'Зберегти', body => {
+      proj.name = body.querySelector('#mName').value.trim() || proj.name;
+      renderProjects(); save();
+      return true;
+    });
+  }
+  function deleteProject(){
+    if (!confirm(`Видалити проєкт «${proj.name}» з усіма файлами?`)) return;
+    delete db.projects[proj.id];
+    if (!Object.keys(db.projects).length) { const p = defaultProject('Мій сайт'); db.projects[p.id] = p; }
+    proj = db.projects[Object.keys(db.projects)[0]];
+    restoreUi();
+    items = parseBody(getIndex()); sel = -1;
+    renderAll(); persist();
+  }
+
+  // ---------- modal ----------
+  function askModal(title, html, okText, onOk){
+    $('#modalTitle').textContent = title;
+    $('#modalBody').innerHTML = html;
+    $('#modalOk').textContent = okText;
+    $('#modalCancel').hidden = okText === 'Зрозуміло';
+    modalHandler = () => { if (onOk($('#modalBody')) !== false) closeModal(); };
+    $('#modalBack').hidden = false;
+    const first = $('#modalBody input, #modalBody select');
+    if (first) first.focus();
+  }
+  function infoModal(title, html){ askModal(title, html, 'Зрозуміло', () => true); }
+  function closeModal(){ $('#modalBack').hidden = true; modalHandler = null; }
+
+  // ---------- preview and console ----------
+  const CAPTURE = '<script>(function(){var P=function(t,a){try{parent.postMessage({__hm:1,t:t,a:a.map(function(x){if(typeof x==="string")return x;if(x instanceof Error)return x.stack||x.message;try{return JSON.stringify(x)||String(x)}catch(e){return String(x)}})},"*")}catch(e){}};["log","info","warn","error"].forEach(function(k){var o=console[k];console[k]=function(){P(k==="info"?"log":k,Array.prototype.slice.call(arguments));o&&o.apply(console,arguments)}});window.addEventListener("error",function(e){P("error",[e.message])});window.addEventListener("unhandledrejection",function(e){P("error",[String(e.reason)])})})();<\/script>';
+  function inlineFiles(html){
+    let out = html.replace(/<link\b[^>]*?href=["']([^"']+)["'][^>]*>/gi, (m, p) =>
+      (/\.css$/i.test(p) && proj.files[p] !== undefined) ? `<style>\n${proj.files[p]}\n</style>` : m);
+    out = out.replace(/<script\b[^>]*?src=["']([^"']+)["'][^>]*>\s*<\/script>/gi, (m, p) =>
+      proj.files[p] !== undefined ? `<script>\n${proj.files[p].replace(/<\/script/gi, '<\\/script')}\n<\/script>` : m);
+    out = out.replace(/(src=["'])([^"']+)(["'])/gi, (m, a, p, b) =>
+      (p.startsWith('img/') && proj.files[p] !== undefined) ? a + proj.files[p] + b : m);
+    return out;
+  }
+  function buildPreview(){
+    const html = inlineFiles(getIndex());
+    return /<head[^>]*>/i.test(html) ? html.replace(/<head[^>]*>/i, m => m + '\n' + CAPTURE) : CAPTURE + html;
+  }
+  function refreshPreview(){ clearConsole(); $('#preview').srcdoc = buildPreview(); }
+  function schedulePreview(){
+    clearTimeout(previewTimer);
+    previewTimer = setTimeout(refreshPreview, 300);
+  }
+  function clearConsole(){ $('#consoleLog').innerHTML = ''; }
+  function logLine(level, text){
+    const log = $('#consoleLog');
+    const d = document.createElement('div');
+    d.className = 'log ' + (['error','warn'].includes(level) ? level : '');
+    d.textContent = text;
+    log.appendChild(d);
+    log.scrollTop = log.scrollHeight;
+  }
+  window.addEventListener('message', e => {
+    if (e.source !== $('#preview').contentWindow || !e.data || !e.data.__hm) return;
+    logLine(e.data.t, (e.data.a || []).join(' '));
+  });
+
+  // ---------- hints (autocomplete while typing) ----------
+  const ta = $('#codeArea'), hintsEl = $('#hints'), mirror = $('#mirror');
+  function hintContext(){
+    const before = ta.value.slice(0, ta.selectionEnd);
+    const lang = fileLang(active);
+    if (lang === 'html') {
+      const m = before.match(/<([\w-]*)$/);
+      if (m) return {tok:m[0], prefix:m[1], list:HTML_TAGS, kind:'tag'};
+    } else if (lang === 'css') {
+      const depth = (before.match(/{/g) || []).length - (before.match(/}/g) || []).length;
+      const m = before.match(/[a-z-]+$/i);
+      if (depth > 0 && m) return {tok:m[0], prefix:m[0].toLowerCase(), list:CSS_PROPS, kind:'css'};
+    } else if (lang === 'js') {
+      const m = before.match(/[\w.]+$/);
+      if (m && m[0].length >= 2) return {tok:m[0], prefix:m[0], list:JS_HINTS, kind:'js'};
+    }
+    return null;
+  }
+  function caretPos(){
+    const cs = getComputedStyle(ta);
+    ['fontFamily','fontSize','fontWeight','lineHeight','letterSpacing','paddingTop','paddingRight','paddingBottom','paddingLeft','borderTopWidth','borderLeftWidth','tabSize'].forEach(k => mirror.style[k] = cs[k]);
+    mirror.style.boxSizing = 'border-box';
+    mirror.style.width = ta.offsetWidth + 'px';
+    mirror.textContent = ta.value.slice(0, ta.selectionEnd);
+    const mark = document.createElement('span');
+    mark.textContent = '​';
+    mirror.appendChild(mark);
+    const lh = parseFloat(cs.lineHeight) || 20;
+    return {x: mark.offsetLeft - ta.scrollLeft, y: mark.offsetTop - ta.scrollTop + lh};
+  }
+  function highlightHint(){
+    [...hintsEl.children].forEach((li, i) => li.classList.toggle('on', i === hint.idx));
+    const on = hintsEl.children[hint.idx];
+    if (on) on.scrollIntoView({block:'nearest'});
+  }
+  function updateHints(){
+    if (!settings.hints) return updateHintsOff();
+    const c = hintContext();
+    const list = c ? c.list.filter(x => x.startsWith(c.prefix) && x !== c.prefix).slice(0, 8) : [];
+    if (!list.length) return updateHintsOff();
+    hint = {...c, items:list, idx:0};
+    hintsEl.innerHTML = list.map((x, i) => `<li data-i="${i}">${esc(x)}</li>`).join('');
+    const p = caretPos();
+    hintsEl.style.left = Math.max(0, Math.min(p.x, ta.offsetWidth - 220)) + 'px';
+    hintsEl.style.top = p.y + 'px';
+    hintsEl.hidden = false;
+    highlightHint();
+  }
+  function updateHintsOff(){ hintsEl.hidden = true; hint = {items:[], idx:0}; }
+  function acceptHint(i){
+    const name = hint.items[i];
+    if (name === undefined) return;
+    const start = ta.selectionEnd - hint.tok.length;
+    let ins, caret;
+    if (hint.kind === 'tag') {
+      const isVoid = VOID.has(name);
+      ins = isVoid ? `<${name}>` : `<${name}></${name}>`;
+      caret = isVoid ? ins.length : name.length + 2;
+    } else if (hint.kind === 'css') {
+      ins = `${name}: ;`; caret = name.length + 2;
+    } else {
+      ins = name.endsWith('(') ? name + ')' : name;
+      caret = name.endsWith('(') ? name.length : ins.length;
+    }
+    ta.setRangeText(ins, start, ta.selectionEnd, 'end');
+    ta.selectionStart = ta.selectionEnd = start + caret;
+    updateHintsOff();
+    ta.dispatchEvent(new Event('input'));
+  }
+
+  // ---------- editor events ----------
+  ta.addEventListener('input', () => {
+    if (!active || isImage(active)) return;
+    proj.files[active] = ta.value;
+    if (active === 'index.html') {
+      items = parseBody(ta.value);
+      if (sel >= items.length) sel = -1;
+      renderCanvas(); renderStructure(); renderProps();
+    } else if (/\.css$/i.test(active)) {
+      renderCanvas();
+    }
+    save(); schedulePreview(); updateHints();
+  });
+  ta.addEventListener('keydown', e => {
+    if (!hintsEl.hidden) {
+      const n = hint.items.length;
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); hint.idx = (hint.idx + (e.key === 'ArrowDown' ? 1 : -1) + n) % n; return highlightHint(); }
+      if (e.key === 'Enter' || e.key === 'Tab') { e.preventDefault(); return acceptHint(hint.idx); }
+      if (e.key === 'Escape') { e.preventDefault(); return updateHintsOff(); }
+    }
+    if (e.key === ' ' && e.ctrlKey) { e.preventDefault(); return updateHints(); }
+    if (e.key === 'Tab') {
+      e.preventDefault();
+      ta.setRangeText('  ', ta.selectionStart, ta.selectionEnd, 'end');
+      ta.dispatchEvent(new Event('input'));
+    }
+  });
+  ta.addEventListener('blur', () => setTimeout(updateHintsOff, 120));
+  ta.addEventListener('click', updateHintsOff);
+  hintsEl.addEventListener('mousedown', e => {
+    e.preventDefault();
+    const li = e.target.closest('li');
+    if (li) acceptHint(+li.dataset.i);
+  });
+
+  // ---------- menus and commands ----------
+  const REPO_LINK = {label:'GitHub: поставити зірку', icon:'star', href: REPO};
+  function menuDefs(){
+    return [
+      {title:'Файл', items:[
+        {icon:'file', label:'Новий файл', kbd:'Alt+N', run:newFileDialog},
+        {icon:'plus', label:'Новий проєкт', run:newProjectDialog},
+        {icon:'upload', label:'Відкрити файл з комп\'ютера…', run:() => $('#filePick').click()},
+        {icon:'image', label:'Додати картинку…', run:() => $('#imgPick').click()},
+        {icon:'download', label:'Зберегти index.html', kbd:'Ctrl+S', run:exportIndex},
+        {icon:'pencil', label:'Перейменувати файл…', run:() => renameEntry(active, 'file')},
+        {icon:'x', label:'Закрити вкладку', run:() => closeTab(active)},
+        {icon:'trash', label:'Видалити файл', run:() => removeEntry(active, 'file')},
+        {icon:'home', label:'На головну', run:showStart},
+      ]},
+      {title:'Змінити', items:[
+        {icon:'copy', label:'Копіювати весь код', run:copyCode},
+        {icon:'type', label:'Менший шрифт (A−)', run:() => setFont(-1)},
+        {icon:'type', label:'Більший шрифт (A+)', run:() => setFont(1)},
+        {icon:() => settings.theme === 'dark' ? 'sun' : 'moon', label:() => settings.theme === 'dark' ? 'Світла тема' : 'Темна тема', run:toggleTheme},
+        {icon:'keyboard', label:() => 'Підказки під час введення: ' + (settings.hints ? 'увімкнено' : 'вимкнено'), run:toggleHints},
+      ]},
+      {title:'Запуск', items:[
+        {icon:'play', label:'Оновити превʼю', kbd:'Ctrl+Enter', run:refreshPreview},
+        {icon:'trash', label:'Очистити консоль', run:clearConsole},
+      ]},
+      {title:'Про сайт', items:[
+        {icon:'info', label:'Про HTML Майстерню', run:aboutModal},
+        {icon:'keyboard', label:'Гарячі клавіші', run:keysModal},
+        {icon:'folder', label:'Як працювати з файлами', run:filesModal},
+        REPO_LINK,
+      ]},
+    ];
+  }
+  const resolveLabel = v => typeof v === 'function' ? v() : v;
+  function cmdHtml(key, it){
+    const ic = resolveLabel(it.icon);
+    const iconHtml = ic ? icon(ic) : '';
+    if (it.href) return `<a class="mi" href="${it.href}" target="_blank" rel="noopener">${iconHtml}${esc(resolveLabel(it.label))}</a>`;
+    return `<button class="mi" data-cmd="${key}">${iconHtml}${esc(resolveLabel(it.label))}${it.kbd ? `<kbd>${it.kbd}</kbd>` : ''}</button>`;
+  }
+  function renderMenus(){
+    menuCmds = menuDefs();
+    $('#menubar').innerHTML = menuCmds.map((m, i) =>
+      `<div class="mb"><button class="mbb" data-m="${i}" aria-haspopup="true" aria-expanded="false">${m.title}</button><div class="mdrop" hidden>${m.items.map((it, j) => cmdHtml(i + '.' + j, it)).join('')}</div></div>`
+    ).join('');
+    $('#drawerBody').innerHTML = menuCmds.map((m, i) =>
+      `<h4>${m.title}</h4>` + m.items.map((it, j) => cmdHtml(i + '.' + j, it)).join('')
+    ).join('');
+  }
+  function runCmd(key){
+    const [i, j] = key.split('.').map(Number);
+    const it = menuCmds[i] && menuCmds[i].items[j];
+    if (it && it.run) it.run();
+  }
+  function closeMenus(){
+    document.querySelectorAll('.mdrop').forEach(d => d.hidden = true);
+    document.querySelectorAll('.mbb').forEach(b => { b.setAttribute('aria-expanded', 'false'); b.classList.remove('open'); });
+  }
+  $('#menubar').addEventListener('click', e => {
+    const mb = e.target.closest('.mbb');
+    if (mb) {
+      const drop = mb.nextElementSibling;
+      const was = !drop.hidden;
+      closeMenus();
+      drop.hidden = was;
+      mb.setAttribute('aria-expanded', String(!was));
+      mb.classList.toggle('open', !was);
+      return;
+    }
+    const c = e.target.closest('[data-cmd]');
+    if (c) { closeMenus(); runCmd(c.dataset.cmd); }
+  });
+  document.addEventListener('click', e => { if (!e.target.closest('#menubar')) closeMenus(); });
+  $('#drawerBody').addEventListener('click', e => {
+    const c = e.target.closest('[data-cmd]');
+    if (c) { toggleMenu(false); runCmd(c.dataset.cmd); }
+  });
+
+  function copyCode(){
+    const txt = ta.value;
+    if (navigator.clipboard) navigator.clipboard.writeText(txt).then(() => toast('Код скопійовано'), () => toast('Не вдалося скопіювати'));
+    else { ta.select(); document.execCommand('copy'); toast('Код скопійовано'); }
+  }
+  function setFont(d){ settings.fs = Math.max(10, Math.min(24, settings.fs + d)); saveSettings(); renderMenus(); }
+  function toggleTheme(){ settings.theme = settings.theme === 'dark' ? 'light' : 'dark'; saveSettings(); renderMenus(); }
+  function toggleHints(){ settings.hints = !settings.hints; if (!settings.hints) updateHintsOff(); saveSettings(); renderMenus(); }
+  function aboutModal(){
+    infoModal('Про HTML Майстерню', `
+      <p>Редактор сайтів для школи. Склади сторінку з блоків або напиши HTML, CSS і JavaScript, і одразу побачиш результат.</p>
+      <p>Проєкти з файлами зберігаються в браузері. Готовий сайт завантажується одним файлом index.html.</p>
+      <p><a href="${REPO}" target="_blank" rel="noopener" style="color:var(--accent)">Репозиторій на GitHub</a></p>`);
+  }
+  function keysModal(){
+    infoModal('Гарячі клавіші', `<ul>
+      <li><kbd>Alt+N</kbd> новий файл</li><li><kbd>Ctrl+S</kbd> зберегти index.html</li>
+      <li><kbd>Ctrl+Enter</kbd> оновити превʼю</li><li><kbd>Ctrl+пробіл</kbd> показати підказки</li>
+      <li><kbd>Tab</kbd> відступ, <kbd>Esc</kbd> закрити підказку або вікно</li></ul>`);
+  }
+  function filesModal(){
+    infoModal('Як працювати з файлами', `<ul>
+      <li>Файли групуються в папки: <b>css/</b>, <b>js/</b>, <b>img/</b>.</li>
+      <li>Посилання з index.html на css/style.css і js/script.js працюють у превʼю автоматично.</li>
+      <li>Картинку можна додати з комп'ютера, вона збережеться в папку img/.</li>
+      <li>Файли можна перетягнути з комп'ютера прямо в дерево файлів.</li>
+      <li>index.html не можна перейменувати або видалити.</li></ul>`);
+  }
+
+  // ---------- events: modes, start, palette ----------
+  function setMode(m){
+    settings.lastMode = m; saveSettings();
+    document.body.classList.remove('on-start');
+    $('#start').hidden = true;
+    $('#workspace').hidden = false;
+    $('#ws').className = 'workspace m-' + m;
+    document.querySelectorAll('.modes button').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === m));
+    renderAll();
+  }
+  function showStart(){
+    closeMenus(); toggleMenu(false);
+    document.body.classList.add('on-start');
+    $('#start').hidden = false;
+    $('#workspace').hidden = true;
+    renderStart();
+  }
+  document.querySelectorAll('.modes button').forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
+  document.querySelectorAll('[data-start]').forEach(b => b.addEventListener('click', () => setMode(b.dataset.start)));
+  $('#homeBtn').addEventListener('click', showStart);
+  $('#hCont').addEventListener('click', () => setMode(settings.lastMode || 'constructor'));
+  $('#recent').addEventListener('click', e => {
+    const b = e.target.closest('[data-open]');
+    if (!b) return;
+    switchProject(b.dataset.open);
+    setMode(settings.lastMode || 'both');
+  });
+
+  $('#paneLeft').addEventListener('click', e => {
+    const addBtn = e.target.closest('[data-add]');
+    if (addBtn) return add(addBtn.dataset.add);
+    const act = e.target.closest('[data-act]');
+    if (act) {
+      if (act.dataset.act === 'sample') { items = SAMPLE(); sel = -1; commitItems(); }
+      if (act.dataset.act === 'clear' && confirm('Очистити всі блоки на сторінці?')) { items = []; sel = -1; commitItems(); }
+      return;
+    }
+    if (e.target.closest('#projNew')) return newProjectDialog();
+    if (e.target.closest('#projRen')) return renameProjectDialog();
+    if (e.target.closest('#projDel')) return deleteProject();
+    if (e.target.closest('#fileNew')) return newFileDialog();
+    if (e.target.closest('#dirNew')) return newFolderDialog();
+  });
+  $('#projSel').addEventListener('change', e => switchProject(e.target.value));
+
+  const tree = $('#tree');
+  tree.addEventListener('click', e => {
+    const b = e.target.closest('button');
+    const row = e.target.closest('.tree-row');
+    if (!row) return;
+    if (b && b.dataset.ren !== undefined) return renameEntry(b.dataset.ren, row.dataset.kind);
+    if (b && b.dataset.rm !== undefined) return removeEntry(b.dataset.rm, row.dataset.kind);
+    if (row.dataset.kind === 'file') openFile(row.dataset.path);
+  });
+  tree.addEventListener('dragover', e => { e.preventDefault(); tree.classList.add('drop'); });
+  tree.addEventListener('dragleave', () => tree.classList.remove('drop'));
+  tree.addEventListener('drop', e => {
+    e.preventDefault(); tree.classList.remove('drop');
+    [...e.dataTransfer.files].forEach(importFile);
+  });
+
+  $('#structure').addEventListener('click', e => {
+    const t = e.target.closest('button');
+    if (!t) return;
+    if (t.dataset.sel !== undefined) select(+t.dataset.sel);
+    else if (t.dataset.mv !== undefined) move(+t.dataset.mv, +t.dataset.dir);
+    else if (t.dataset.del !== undefined) del(+t.dataset.del);
+  });
+
+  $('#props').addEventListener('input', e => {
+    const f = e.target.dataset.f;
+    const it = items[sel];
+    if (!f || !it) return;
+    it[f] = e.target.value;
+    commitItems(false);
+  });
+  $('#props').addEventListener('change', e => {
+    if (e.target.dataset.file === undefined) return;
+    const it = items[sel];
+    const file = e.target.files[0];
+    if (!it || !file) return;
+    readAsImage(file, path => { it.src = path; commitItems(); renderTree(); });
+  });
+  $('#imgPick').addEventListener('change', e => {
+    const file = e.target.files[0];
+    if (file) readAsImage(file, path => { renderTree(); save(); toast(`Додано ${path}`); });
+    e.target.value = '';
+  });
+  $('#filePick').addEventListener('change', e => {
+    [...e.target.files].forEach(importFile);
+    e.target.value = '';
+  });
+
+  $('#tabsBar').addEventListener('click', e => {
+    const x = e.target.closest('[data-close]');
+    if (x) return closeTab(x.dataset.close);
+    const t = e.target.closest('[data-tab]');
+    if (t) openFile(t.dataset.tab);
+  });
+
+  $('#saveHead').addEventListener('click', exportIndex);
+  $('#consoleToggle').addEventListener('click', () => {
+    const c = $('#console');
+    c.classList.toggle('closed');
+    const open = !c.classList.contains('closed');
+    $('#consoleToggle').setAttribute('aria-expanded', String(open));
+  });
+  $('#consoleClear').addEventListener('click', clearConsole);
+
+  $('#modalOk').addEventListener('click', () => modalHandler && modalHandler());
+  $('#modalCancel').addEventListener('click', closeModal);
+  $('#modalBack').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.tagName === 'INPUT') { e.preventDefault(); modalHandler && modalHandler(); } });
+
+  function toggleMenu(open){
+    $('#drawer').classList.toggle('open', open);
+    $('#drawer').setAttribute('aria-hidden', String(!open));
+    $('#overlay').hidden = !open;
+    $('#menuBtn').setAttribute('aria-expanded', String(open));
+  }
+  $('#menuBtn').addEventListener('click', () => toggleMenu(true));
+  $('#closeMenu').addEventListener('click', () => toggleMenu(false));
+  $('#overlay').addEventListener('click', () => toggleMenu(false));
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { closeMenus(); toggleMenu(false); if (!$('#modalBack').hidden) closeModal(); return; }
+    if ($('#workspace').hidden) return;
+    const mod = e.ctrlKey || e.metaKey;
+    if (mod && e.key.toLowerCase() === 's') { e.preventDefault(); exportIndex(); }
+    else if (mod && e.key === 'Enter') { e.preventDefault(); refreshPreview(); }
+    else if (e.altKey && e.key.toLowerCase() === 'n') { e.preventDefault(); newFileDialog(); }
+  });
+
+  // ---------- init ----------
+  db = load() || (() => { const p = defaultProject('Мій перший сайт'); return {current:p.id, projects:{[p.id]:p}}; })();
+  proj = db.projects[db.current] || Object.values(db.projects)[0];
+  proj.dirs = proj.dirs || [];
+  restoreUi();
+  applySettings();
+  items = parseBody(getIndex());
+  renderMenus();
+  renderStart();
+  persist();
+})();
+</script>
+</body>
+</html>
