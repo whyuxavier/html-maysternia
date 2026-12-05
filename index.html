@@ -1459,8 +1459,26 @@ img {
   $('#leftHide').addEventListener('click', () => { settings.leftOff = true; saveSettings(); });
   $('#leftShow').addEventListener('click', () => { settings.leftOff = false; saveSettings(); });
 
+  // ---------- імпорт проєкту з посилання: …/html-maysternia/#proj=… ----------
+  // Курс веб-програмування відкриває майстерню з готовим index.html і назвою проєкту.
+  function importFromHash(){
+    const m = /^#proj=(.+)$/.exec(location.hash);
+    if (!m) return null;
+    history.replaceState(null, '', location.pathname + location.search);
+    let d;
+    try { d = JSON.parse(decodeURIComponent(m[1])); } catch(e) { return null; }
+    const name = String(d.name || 'Практична робота').slice(0, 80);
+    return makeProject(name, {
+      'index.html': setBodyItems(newIndexDoc(''), parseBody(String(d.html || ''))),
+      'css/style.css': DEFAULT_CSS,
+      'js/script.js': DEFAULT_JS
+    });
+  }
+
   // ---------- init ----------
+  const imported = importFromHash();
   db = load() || (() => { const p = defaultProject('Мій перший сайт'); return {current:p.id, projects:{[p.id]:p}}; })();
+  if (imported) { db.projects[imported.id] = imported; db.current = imported.id; }
   proj = db.projects[db.current] || Object.values(db.projects)[0];
   proj.dirs = proj.dirs || [];
   restoreUi();
