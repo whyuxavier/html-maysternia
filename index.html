@@ -157,8 +157,11 @@ button{cursor:pointer}
 .editor-wrap{position:relative;flex:1;display:flex;min-height:0;background:var(--code-bg);overflow:hidden}
 #codeArea{flex:1;width:100%;min-height:300px;border:none;margin:0;background:transparent;color:var(--code-text);padding:12px;font-family:ui-monospace,Consolas,monospace;font-size:var(--fs);line-height:1.5;resize:none;tab-size:2;outline:none}
 .mirror{position:absolute;top:0;left:0;z-index:1;color:transparent;pointer-events:none;white-space:pre-wrap;word-wrap:break-word;box-sizing:border-box}
-.ut-tag{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:4px}
-.ut-prop{text-decoration:underline;text-decoration-color:#e0a458;text-decoration-thickness:2px;text-underline-offset:4px}
+:root{--c-tag:#ff8fb1;--c-prop:#c4a7ff}
+[data-theme="light"]{--c-tag:#c2397f;--c-prop:#7a4fd0}
+/* кольори команд — як у курсі веб-програмування */
+.ut-tag{text-decoration:underline;text-decoration-color:var(--c-tag);text-decoration-thickness:2px;text-underline-offset:4px}
+.ut-prop{text-decoration:underline;text-decoration-color:var(--c-prop);text-decoration-thickness:2px;text-underline-offset:4px}
 .hex-pop{position:absolute;z-index:6;width:15px;height:15px;border-radius:4px;border:1px solid rgba(255,255,255,.85);box-shadow:0 0 0 1px rgba(0,0,0,.45);padding:0;cursor:pointer}
 .hex-pop:hover{transform:scale(1.15)}
 .hints{position:absolute;z-index:5;margin:0;padding:4px;list-style:none;background:var(--code-bg);border:1px solid var(--accent);border-radius:8px;max-height:220px;overflow:auto;min-width:200px;font-family:ui-monospace,Consolas,monospace;font-size:13px}
@@ -442,7 +445,9 @@ button{cursor:pointer}
 img {
   max-width: 100%;
   border-radius: 8px;
-}`;
+}
+.card.c-e8f0ff{background:#e8f0ff}
+`;
   const DEFAULT_JS = '// Твій код JavaScript\nconsole.log("Сайт завантажено");\n';
   const BASE_CANVAS_CSS = `
 .site{font-family:system-ui,sans-serif;color:#1a1a1a;background:#fff;padding:16px;border-radius:10px;min-height:200px;box-sizing:border-box}
@@ -464,12 +469,22 @@ img {
   const JS_HINTS = ['addEventListener(','alert(','const ','let ','function ','return ','if (','for (','console.log(','console.warn(','console.error(','document.body','document.createElement(','document.getElementById(','document.querySelector(','document.querySelectorAll(','innerHTML','textContent','classList.add(','classList.remove(','classList.toggle(','setTimeout(','setInterval(','Math.random(','Math.floor(','localStorage.getItem(','localStorage.setItem('];
 
   // ---------- html <-> items ----------
+  // Фон картки — клас (c-<hex>) із правилом у css/style.css, а не inline style у HTML
+  function cardCls(color){
+    const hex = /^#[0-9a-f]{6}$/i.test(color || '') ? color.toLowerCase() : '#e8f0ff';
+    const cls = 'c-' + hex.slice(1);
+    if (proj && proj.files) {
+      const f = 'css/style.css', css = proj.files[f] || '', rule = '.card.' + cls + '{background:' + hex + '}';
+      if (!css.includes(rule)) proj.files[f] = css.replace(/\s*$/, '') + '\n' + rule + '\n';
+    }
+    return cls;
+  }
   function itemToHtml(it){
     switch(it.type){
       case 'text': return `<${it.tag} data-block="text">${it.text}</${it.tag}>`;
       case 'button': return `<a class="btn" data-block="button" href="${esc(it.href)}">${it.text}</a>`;
       case 'image': return `<img data-block="image" src="${esc(it.src)}" alt="${esc(it.alt)}">`;
-      case 'card': return `<div class="card" data-block="card" data-color="${esc(it.color)}" style="background:${esc(it.color)}"><h3>${it.title}</h3><p>${it.text}</p></div>`;
+      case 'card': return `<div class="card ${cardCls(it.color)}" data-block="card" data-color="${esc(it.color)}"><h3>${it.title}</h3><p>${it.text}</p></div>`;
       default: return it.html;
     }
   }
