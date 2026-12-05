@@ -43,6 +43,15 @@ button{cursor:pointer}
 .hero-buttons{display:flex;gap:12px;margin-top:24px;flex-wrap:wrap}
 .hero-buttons .btn{padding:11px 18px;font-weight:600}
 .hero-art{width:100%;max-width:460px;height:auto;justify-self:center}
+.hero-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px;max-width:500px}
+.mcard{display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-align:left;padding:18px;border-radius:14px;background:var(--panel);border:1px solid var(--line);color:var(--text);transition:border-color .15s,transform .15s}
+.mcard:hover{border-color:var(--accent);transform:translateY(-2px)}
+.mc-ic{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:var(--panel2);color:var(--accent)}
+.mcard b{font-size:17px;color:var(--heading)}
+.mcard small{color:var(--muted);font-size:13.5px;line-height:1.45}
+.hero-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;max-width:520px}
+.hero-links .btn{text-decoration:none}
+.hero-links .btn{padding:9px 14px;font-size:14px}
 .ln{opacity:0;animation:fadeIn .5s ease forwards;animation-delay:var(--d,0s)}
 @keyframes fadeIn{to{opacity:1}}
 @media (prefers-reduced-motion:reduce){.ln{opacity:1;animation:none}}
@@ -145,9 +154,13 @@ button{cursor:pointer}
 .tab.on{color:var(--text);background:var(--panel);box-shadow:inset 0 2px 0 var(--accent)}
 .tab .x{background:none;border:none;color:var(--muted);padding:0 2px;display:grid;place-items:center}
 .tab .x:hover{color:var(--danger)}
-.editor-wrap{position:relative;flex:1;display:flex;min-height:0}
-#codeArea{flex:1;width:100%;min-height:300px;border:none;margin:0;background:var(--code-bg);color:var(--code-text);padding:12px;font-family:ui-monospace,Consolas,monospace;font-size:var(--fs);line-height:1.5;resize:none;tab-size:2;outline:none}
-.mirror{position:absolute;top:0;left:0;visibility:hidden;pointer-events:none;overflow:hidden;white-space:pre-wrap;word-wrap:break-word;box-sizing:border-box}
+.editor-wrap{position:relative;flex:1;display:flex;min-height:0;background:var(--code-bg);overflow:hidden}
+#codeArea{flex:1;width:100%;min-height:300px;border:none;margin:0;background:transparent;color:var(--code-text);padding:12px;font-family:ui-monospace,Consolas,monospace;font-size:var(--fs);line-height:1.5;resize:none;tab-size:2;outline:none}
+.mirror{position:absolute;top:0;left:0;z-index:1;color:transparent;pointer-events:none;white-space:pre-wrap;word-wrap:break-word;box-sizing:border-box}
+.ut-tag{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:4px}
+.ut-prop{text-decoration:underline;text-decoration-color:#e0a458;text-decoration-thickness:2px;text-underline-offset:4px}
+.hex-pop{position:absolute;z-index:6;width:15px;height:15px;border-radius:4px;border:1px solid rgba(255,255,255,.85);box-shadow:0 0 0 1px rgba(0,0,0,.45);padding:0;cursor:pointer}
+.hex-pop:hover{transform:scale(1.15)}
 .hints{position:absolute;z-index:5;margin:0;padding:4px;list-style:none;background:var(--code-bg);border:1px solid var(--accent);border-radius:8px;max-height:220px;overflow:auto;min-width:200px;font-family:ui-monospace,Consolas,monospace;font-size:13px}
 .hints li{padding:4px 8px;border-radius:5px;cursor:pointer;color:var(--code-text)}
 .hints li.on{background:var(--accent);color:#0b1714}
@@ -181,6 +194,7 @@ button{cursor:pointer}
   .modes button{flex:1;justify-content:center;white-space:nowrap}
   .hero{grid-template-columns:1fr;padding:28px 16px}
   .hero h1{font-size:34px}
+  .hero-cards{grid-template-columns:1fr}
   .ws-wrap{height:auto}
   .workspace{flex-direction:column}
   .workspace .pane{flex:none !important;width:auto !important}
@@ -230,7 +244,6 @@ button{cursor:pointer}
   <nav class="menubar" id="menubar" aria-label="Меню редактора"></nav>
   <div class="modes" role="group" aria-label="Режим роботи">
     <button data-mode="constructor" aria-pressed="false"><svg class="ic sm"><use href="#i-blocks"/></svg>Конструктор</button>
-    <button data-mode="both" aria-pressed="false"><svg class="ic sm"><use href="#i-split"/></svg>Сайт і код</button>
     <button data-mode="code" aria-pressed="false"><svg class="ic sm"><use href="#i-code"/></svg>Код</button>
   </div>
 </header>
@@ -240,9 +253,11 @@ button{cursor:pointer}
     <div class="hero-text">
       <h1>HTML Майстерня</h1>
       <p>Склади сторінку з готових блоків або напиши HTML, CSS і JavaScript. Результат видно одразу.</p>
-      <div class="hero-buttons">
-        <button class="btn pr" data-start="constructor"><svg class="ic"><use href="#i-blocks"/></svg>Конструктор</button>
-        <button class="btn" data-start="code"><svg class="ic"><use href="#i-code"/></svg>Код</button>
+      <div class="hero-cards">
+        <button class="mcard" data-start="constructor"><span class="mc-ic"><svg class="ic"><use href="#i-blocks"/></svg></span><b>Конструктор</b><small>Збирай сторінку з готових блоків. Код створюється сам</small></button>
+        <button class="mcard" data-start="code"><span class="mc-ic"><svg class="ic"><use href="#i-code"/></svg></span><b>Код</b><small>Пиши HTML, CSS і JavaScript і одразу бачиш результат</small></button>
+      </div>
+      <div class="hero-links">
         <a class="btn" href="https://whyuxavier.github.io/learn-web/" target="_blank" rel="noopener"><svg class="ic"><use href="#i-link"/></svg>Курс веб-програмування</a>
         <button class="btn" id="hCont" hidden><svg class="ic"><use href="#i-clock"/></svg><span id="hContT">Продовжити роботу</span></button>
       </div>
@@ -339,6 +354,8 @@ button{cursor:pointer}
       <div class="editor-wrap">
         <textarea id="codeArea" spellcheck="false" aria-label="Редактор коду"></textarea>
         <div class="mirror" id="mirror" aria-hidden="true"></div>
+        <button class="hex-pop" id="hexPop" hidden title="Вибрати колір"></button>
+        <input type="color" id="swPick" hidden>
         <ul class="hints" id="hints" hidden></ul>
       </div>
     </section>
@@ -431,7 +448,15 @@ img {
 .site{font-family:system-ui,sans-serif;color:#1a1a1a;background:#fff;padding:16px;border-radius:10px;min-height:200px;box-sizing:border-box}
 .cv-item{position:relative;border:2px dashed transparent;border-radius:8px;padding:2px;margin:2px 0;cursor:pointer}
 .cv-item:hover{border-color:#3b4a5c}
-.cv-item.sel{border:2px solid #58d6a6}`;
+.cv-item.sel{border:2px solid #58d6a6}
+.cv-grip{position:absolute;left:-22px;top:50%;transform:translateY(-50%);width:16px;height:24px;display:grid;place-items:center;color:#8b8b94;cursor:grab;opacity:0;touch-action:none;border-radius:4px}
+.cv-grip svg{width:10px;height:16px;fill:currentColor}
+.cv-item:hover .cv-grip,.cv-item.sel .cv-grip{opacity:1}
+.cv-grip:hover{background:#e8e8ec}
+.cv-item.dragging{opacity:.45}
+.cv-item.drop-before::before,.cv-item.drop-after::after{content:"";position:absolute;left:0;right:0;height:3px;background:#58d6a6;border-radius:2px;z-index:2}
+.cv-item.drop-before::before{top:-5px}
+.cv-item.drop-after::after{bottom:-5px}`;
 
   const VOID = new Set(['img','br','hr','input','meta','link']);
   const HTML_TAGS = ['a','article','aside','audio','b','br','button','canvas','div','em','footer','form','h1','h2','h3','h4','header','hr','i','img','input','label','li','main','nav','ol','option','p','section','select','small','span','strong','table','td','textarea','th','tr','ul','video'];
@@ -562,17 +587,88 @@ img {
   // ---------- rendering ----------
   const host = $('#canvasHost');
   const root = host.attachShadow({mode:'open'});
+  let suppressClick = false;
   root.addEventListener('click', e => {
     if (e.target.closest('a')) e.preventDefault();
+    if (suppressClick) return;
     const cv = e.target.closest('.cv-item');
     if (cv) select(+cv.dataset.idx);
+  });
+  // double-click a heading, paragraph, button or card title to type; the properties panel follows
+  root.addEventListener('dblclick', e => {
+    const cv = e.target.closest('.cv-item');
+    if (!cv || e.target.closest('.cv-grip')) return;
+    const idx = +cv.dataset.idx, it = items[idx];
+    if (!it) return;
+    let el, field = 'text';
+    const card = e.target.closest('[data-block="card"]');
+    if (card) {
+      const sub = e.target.closest('h3,p');
+      if (!sub || !card.contains(sub)) return;
+      el = sub; field = sub.tagName === 'H3' ? 'title' : 'text';
+    } else {
+      el = e.target.closest('[data-block]');
+      if (!el || !['text','button'].includes(el.dataset.block)) return;
+    }
+    e.preventDefault();
+    sel = idx;
+    el.contentEditable = 'true';
+    el.focus();
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    const sx = root.getSelection ? root.getSelection() : window.getSelection();
+    sx.removeAllRanges(); sx.addRange(range);
+    const sync = () => {
+      const v = el.innerHTML;
+      if (items[idx] && items[idx][field] !== v) { items[idx][field] = v; liveSync(); }
+    };
+    el.addEventListener('input', sync);
+    el.addEventListener('keydown', ev => { if (ev.key === 'Enter' && !ev.shiftKey) { ev.preventDefault(); el.blur(); } });
+    el.addEventListener('blur', () => { el.removeAttribute('contenteditable'); sync(); commitItems(); }, {once:true});
+  });
+  // drag a block by its ⋮⋮ handle
+  let drag = null;
+  const dropMark = ins => {
+    const els = root.querySelectorAll('.cv-item');
+    els.forEach(el => el.classList.remove('drop-before','drop-after'));
+    if (!els.length) return;
+    if (ins < els.length) els[ins].classList.add('drop-before'); else els[els.length - 1].classList.add('drop-after');
+  };
+  root.addEventListener('pointerdown', e => {
+    const g = e.target.closest('.cv-grip');
+    if (!g || e.button !== 0) return;
+    e.preventDefault();
+    const from = +g.closest('.cv-item').dataset.idx;
+    drag = {from, ins: from};
+    g.closest('.cv-item').classList.add('dragging');
+  });
+  document.addEventListener('pointermove', e => {
+    if (!drag) return;
+    const els = [...root.querySelectorAll('.cv-item')];
+    let ins = els.length;
+    for (let k = 0; k < els.length; k++) {
+      const r = els[k].getBoundingClientRect();
+      if (e.clientY < r.top + r.height / 2) { ins = k; break; }
+    }
+    drag.ins = ins; dropMark(ins);
+  });
+  document.addEventListener('pointerup', () => {
+    if (!drag) return;
+    const {from, ins} = drag; drag = null;
+    suppressClick = true; setTimeout(() => suppressClick = false, 0);
+    root.querySelectorAll('.dragging,.drop-before,.drop-after').forEach(el => el.classList.remove('dragging','drop-before','drop-after'));
+    const to = ins > from ? ins - 1 : ins;
+    if (to !== from && to >= 0 && to < items.length) {
+      const [it] = items.splice(from, 1); items.splice(to, 0, it);
+      sel = to; commitItems();
+    } else { sel = from; renderCanvas(); renderStructure(); renderProps(); }
   });
 
   function renderCanvas(){
     const css = Object.keys(proj.files).filter(p => /\.css$/i.test(p)).map(p => proj.files[p]).join('\n');
     const shown = items.map((it, i) => {
       const view = it.type === 'image' ? {...it, src:resolveSrc(it.src)} : it;
-      return `<div class="cv-item${i === sel ? ' sel' : ''}" data-idx="${i}">${itemToHtml(view)}</div>`;
+      return `<div class="cv-item${i === sel ? ' sel' : ''}" data-idx="${i}"><span class="cv-grip" title="Перетягни, щоб змінити порядок"><svg viewBox="0 0 10 16"><circle cx="2.5" cy="3" r="1.4"/><circle cx="7.5" cy="3" r="1.4"/><circle cx="2.5" cy="8" r="1.4"/><circle cx="7.5" cy="8" r="1.4"/><circle cx="2.5" cy="13" r="1.4"/><circle cx="7.5" cy="13" r="1.4"/></svg></span>${itemToHtml(view)}</div>`;
     }).join('');
     root.innerHTML = `<style>${BASE_CANVAS_CSS}${scopeCss(css)}</style><div class="site">${shown}</div>`;
     $('#emptyHint').hidden = items.length > 0;
@@ -639,6 +735,7 @@ img {
     ta.readOnly = isImage(active);
     const value = isImage(active) ? `Це картинка (${active}). Її можна замінити або видалити в дереві файлів.` : proj.files[active];
     if (document.activeElement !== ta) ta.value = value;
+    paintCommands(); hexPop.hidden = true;
   }
   function renderProjects(){
     $('#projSel').innerHTML = Object.values(db.projects).map(p =>
@@ -659,6 +756,12 @@ img {
   }
 
   // constructor changed the blocks: rewrite index.html from them
+  // while typing on the canvas: keep index.html and the properties panel in step, without rebuilding the canvas
+  function liveSync(){
+    proj.files['index.html'] = setBodyItems(getIndex(), items);
+    if (active === 'index.html' && document.activeElement !== $('#codeArea')) $('#codeArea').value = proj.files['index.html'];
+    renderProps(); save(); schedulePreview();
+  }
   function commitItems(rerenderProps = true){
     proj.files['index.html'] = setBodyItems(getIndex(), items);
     if (active === 'index.html' && document.activeElement !== $('#codeArea')) $('#codeArea').value = proj.files['index.html'];
@@ -666,7 +769,7 @@ img {
     if (rerenderProps) renderProps();
     save(); schedulePreview();
   }
-  function select(i){ sel = i; renderCanvas(); renderStructure(); renderProps(); }
+  function select(i){ if (i === sel) return; sel = i; renderCanvas(); renderStructure(); renderProps(); }
   function add(type){ items.push(DEF[type]()); sel = items.length - 1; commitItems(); }
   function move(i, d){
     const j = i + d;
@@ -679,7 +782,7 @@ img {
   // ---------- files ----------
   function openFile(p){
     if (proj.files[p] === undefined) return;
-    if (!settings.lastMode || settings.lastMode === 'constructor') setMode('both');
+    if (!settings.lastMode || settings.lastMode === 'constructor') setMode('code');
     if (!openTabs.includes(p)) openTabs.push(p);
     active = p;
     $('#codeArea').blur();
@@ -901,6 +1004,75 @@ img {
 
   // ---------- hints (autocomplete while typing) ----------
   const ta = $('#codeArea'), hintsEl = $('#hints'), mirror = $('#mirror');
+  const probe = mirror.cloneNode(false); probe.id = ''; probe.style.visibility = 'hidden'; ta.parentNode.appendChild(probe);
+  const hexPop = $('#hexPop'), swPick = $('#swPick');
+  const LAYER_PROPS = ['fontFamily','fontSize','fontWeight','lineHeight','letterSpacing','paddingTop','paddingRight','paddingBottom','paddingLeft','borderTopWidth','borderLeftWidth','tabSize'];
+  const HEX_RE = /#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3})(?![\w-])/g;
+  const pick6 = h => { let x = h.slice(1); if (x.length === 3) x = x.split('').map(c => c + c).join(''); return '#' + x.slice(0, 6).toLowerCase(); };
+  // command names that get a coloured underline: HTML tags, CSS properties inside a rule
+  function commandTokens(text, lang){
+    const toks = [];
+    if (lang === 'html') for (const m of text.matchAll(/<\/?([a-zA-Z][\w-]*)/g)) { const s = m.index + m[0].length - m[1].length; toks.push({s, e: s + m[1].length, cls:'ut-tag'}); }
+    if (lang === 'css') {
+      let depth = 0; const re = /[{}]|([a-zA-Z-]+)(?=\s*:)/g; let m;
+      while ((m = re.exec(text))) {
+        if (m[0] === '{') depth++;
+        else if (m[0] === '}') depth = Math.max(0, depth - 1);
+        else if (depth > 0) toks.push({s: m.index, e: m.index + m[1].length, cls:'ut-prop'});
+      }
+    }
+    return toks.sort((a, b) => a.s - b.s);
+  }
+  function paintCommands(){
+    const text = ta.value;
+    const toks = (!active || isImage(active)) ? [] : commandTokens(text, fileLang(active));
+    let html = '', pos = 0;
+    toks.forEach(t => { if (t.s < pos) return; html += esc(text.slice(pos, t.s)) + `<span class="${t.cls}">${esc(text.slice(t.s, t.e))}</span>`; pos = t.e; });
+    html += esc(text.slice(pos)) + '​';
+    const cs = getComputedStyle(ta);
+    LAYER_PROPS.forEach(k => mirror.style[k] = cs[k]);
+    mirror.style.width = ta.offsetWidth + 'px';
+    mirror.innerHTML = html;
+    mirror.style.transform = `translate(${-ta.scrollLeft}px, ${-ta.scrollTop}px)`;
+  }
+  // the hex code under the caret, if any
+  function hexAtCaret(){
+    if (!active || isImage(active)) return null;
+    const lang = fileLang(active);
+    if (lang !== 'css' && lang !== 'html') return null;
+    const c = ta.selectionEnd;
+    if (ta.selectionStart !== c) return null;
+    let k = -1;
+    for (const m of ta.value.matchAll(HEX_RE)) {
+      k++;
+      if (c >= m.index && c <= m.index + m[0].length) return {k, s: m.index, hex: m[0]};
+    }
+    return null;
+  }
+  function updateHexPop(){
+    const h = hexAtCaret();
+    if (!h) { hexPop.hidden = true; return; }
+    const p = caretPos(h.s);
+    hexPop.style.background = h.hex;
+    hexPop.dataset.k = h.k;
+    hexPop.dataset.pv = pick6(h.hex);
+    hexPop.style.left = Math.max(0, Math.min(p.x, ta.offsetWidth - 24)) + 'px';
+    hexPop.style.top = (p.y + 2) + 'px';
+    hexPop.hidden = false;
+  }
+  // writes the chosen colour into the k-th hex code of the file
+  function setHex(k, hex){
+    let i = -1;
+    const next = ta.value.replace(HEX_RE, m => (++i === k ? hex : m));
+    if (next === ta.value) return;
+    ta.value = next;
+    ta.dispatchEvent(new Event('input'));
+  }
+  hexPop.addEventListener('mousedown', e => e.preventDefault());
+  hexPop.addEventListener('click', () => { swPick.value = hexPop.dataset.pv; swPick.dataset.k = hexPop.dataset.k; swPick.click(); });
+  swPick.addEventListener('input', () => setHex(+swPick.dataset.k, swPick.value));
+  ta.addEventListener('scroll', () => { hexPop.hidden = true; paintCommands(); });
+  window.addEventListener('resize', paintCommands);
   function hintContext(){
     const before = ta.value.slice(0, ta.selectionEnd);
     const lang = fileLang(active);
@@ -917,15 +1089,15 @@ img {
     }
     return null;
   }
-  function caretPos(){
+  function caretPos(idx = ta.selectionEnd){
     const cs = getComputedStyle(ta);
-    ['fontFamily','fontSize','fontWeight','lineHeight','letterSpacing','paddingTop','paddingRight','paddingBottom','paddingLeft','borderTopWidth','borderLeftWidth','tabSize'].forEach(k => mirror.style[k] = cs[k]);
-    mirror.style.boxSizing = 'border-box';
-    mirror.style.width = ta.offsetWidth + 'px';
-    mirror.textContent = ta.value.slice(0, ta.selectionEnd);
+    ['fontFamily','fontSize','fontWeight','lineHeight','letterSpacing','paddingTop','paddingRight','paddingBottom','paddingLeft','borderTopWidth','borderLeftWidth','tabSize'].forEach(k => probe.style[k] = cs[k]);
+    probe.style.boxSizing = 'border-box';
+    probe.style.width = ta.offsetWidth + 'px';
+    probe.textContent = ta.value.slice(0, idx);
     const mark = document.createElement('span');
     mark.textContent = '​';
-    mirror.appendChild(mark);
+    probe.appendChild(mark);
     const lh = parseFloat(cs.lineHeight) || 20;
     return {x: mark.offsetLeft - ta.scrollLeft, y: mark.offsetTop - ta.scrollTop + lh};
   }
@@ -980,7 +1152,7 @@ img {
     } else if (/\.css$/i.test(active)) {
       renderCanvas();
     }
-    save(); schedulePreview(); updateHints();
+    save(); schedulePreview(); updateHints(); paintCommands(); updateHexPop();
   });
   ta.addEventListener('keydown', e => {
     if (!hintsEl.hidden) {
@@ -997,7 +1169,8 @@ img {
     }
   });
   ta.addEventListener('blur', () => setTimeout(updateHintsOff, 120));
-  ta.addEventListener('click', updateHintsOff);
+  ta.addEventListener('click', () => { updateHintsOff(); updateHexPop(); });
+  ta.addEventListener('keyup', updateHexPop);
   hintsEl.addEventListener('mousedown', e => {
     e.preventDefault();
     const li = e.target.closest('li');
@@ -1108,6 +1281,7 @@ img {
 
   // ---------- events: modes, start, palette ----------
   function setMode(m){
+    if (m === 'both') m = 'constructor';
     settings.lastMode = m; saveSettings();
     document.body.classList.remove('on-start');
     $('#start').hidden = true;
@@ -1131,7 +1305,7 @@ img {
     const b = e.target.closest('[data-open]');
     if (!b) return;
     switchProject(b.dataset.open);
-    setMode(settings.lastMode || 'both');
+    setMode(settings.lastMode || 'constructor');
   });
 
   $('#paneLeft').addEventListener('click', e => {
