@@ -59,13 +59,25 @@ button{cursor:pointer}
 @media (prefers-reduced-motion:reduce){.ln{opacity:1;animation:none}}
 #recentBox{position:relative;max-width:1100px;margin:0 auto;padding:8px 24px 40px}
 #recentBox h2{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0 0 12px}
-.recent-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
-.rcard{display:flex;align-items:flex-start;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;cursor:pointer;text-align:left;color:var(--text)}
+.recent-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.rci{position:relative;min-width:0}
+.rcard{width:100%;height:100%;display:flex;align-items:flex-start;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;cursor:pointer;text-align:left;color:var(--text)}
 .rcard:hover{border-color:var(--accent)}
 .rcard .ic{color:var(--accent);margin-top:2px}
-.rcard b{display:block;margin-bottom:4px}
+.rcard>span{min-width:0;flex:1}
+.rcard b{display:block;margin-bottom:4px;padding-right:26px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rcard span{color:var(--muted);font-size:13px}
 .recent-empty{color:var(--muted)}
+.rc-x{position:absolute;top:8px;right:8px;width:30px;height:30px;display:grid;place-items:center;padding:0;background:none;border:1px solid transparent;border-radius:8px;color:var(--muted)}
+.rc-x:hover{color:var(--danger);border-color:var(--danger)}
+/* кошик — при наведенні чи фокусі; на дотикових екранах видно завжди */
+@media (hover:hover){.rc-x{opacity:0;transition:opacity .15s,color .15s,border-color .15s}.rci:hover .rc-x,.rci:focus-within .rc-x{opacity:1}}
+@media (any-pointer:coarse){.rc-x{opacity:1;width:34px;height:34px;top:4px;right:4px}}
+.rmore{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:8px 4px;background:none;border:none;color:var(--muted);font-size:14px;font-weight:600}
+.rmore:hover{color:var(--accent)}
+.rmore .ic{transition:transform .15s}
+.rmore[aria-expanded="true"] .ic{transform:rotate(180deg)}
+.btn.pr.danger{background:var(--danger)}
 
 /* workspace */
 .ws-wrap{display:flex;flex-direction:column;height:calc(100vh - 56px)}
@@ -198,6 +210,13 @@ button{cursor:pointer}
   .hero{grid-template-columns:1fr;padding:28px 16px}
   .hero h1{font-size:34px}
   .hero-cards{grid-template-columns:1fr}
+  #recentBox{padding:8px 16px 32px}
+  .recent-grid{gap:8px}
+  .rcard{flex-direction:column;gap:8px;padding:10px}
+  .rcard>span{width:100%;flex:none}
+  .rcard b{padding-right:0;font-size:14px}
+  .rcard span{font-size:12px}
+  .rc-n{display:none}
   .ws-wrap{height:auto}
   .workspace{flex-direction:column}
   .workspace .pane{flex:none !important;width:auto !important}
@@ -297,6 +316,7 @@ button{cursor:pointer}
   <div id="recentBox">
     <h2>Ваші проєкти</h2>
     <div class="recent-grid" id="recent"></div>
+    <button class="rmore" id="recentMore" aria-controls="recent" aria-expanded="false" hidden><span id="recentMoreT"></span><svg class="ic sm"><use href="#i-chevron"/></svg></button>
   </div>
 </section>
 
@@ -571,6 +591,9 @@ img {
     proj.ui = {tabs: openTabs.slice(), active};
     db.projects[proj.id] = proj;
     db.current = proj.id;
+    writeDb();
+  }
+  function writeDb(){
     try { localStorage.setItem(KEY, JSON.stringify(db)); }
     catch(e) { toast('Місця в браузері мало. Видали зайві картинки або файли'); }
   }
@@ -757,12 +780,18 @@ img {
     $('#projSel').innerHTML = Object.values(db.projects).map(p =>
       `<option value="${p.id}" ${p.id === proj.id ? 'selected' : ''}>${esc(p.name)}</option>`).join('');
   }
+  const START_N = 3; let startAll = false;   // на головній — один рядок із 3 проєктів, решта за кнопкою
   function renderStart(){
     const list = Object.values(db.projects).sort((a, b) => (b.t || 0) - (a.t || 0));
-    $('#recent').innerHTML = list.map(p => {
+    const more = list.length > START_N;
+    if (!more) startAll = false;
+    $('#recent').innerHTML = (startAll ? list : list.slice(0, START_N)).map(p => {
       const when = p.t ? new Date(p.t).toLocaleString('uk-UA', {day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'}) : 'ще не змінювали';
-      return `<button class="rcard" data-open="${p.id}">${icon('folder')}<span><b>${esc(p.name)}</b>${fileCount(p)} ${filesWord(fileCount(p))} · ${when}</span></button>`;
+      return `<div class="rci"><button class="rcard" data-open="${p.id}" title="${esc(p.name)}">${icon('folder')}<span><b>${esc(p.name)}</b><span class="rc-n">${fileCount(p)} ${filesWord(fileCount(p))} · </span>${when}</span></button><button class="rc-x" data-rmproj="${p.id}" title="Видалити" aria-label="Видалити проєкт «${esc(p.name)}»">${icon('trash','ic sm')}</button></div>`;
     }).join('') || '<p class="recent-empty">Проєктів ще немає.</p>';
+    $('#recentMore').hidden = !more;
+    $('#recentMore').setAttribute('aria-expanded', startAll);
+    $('#recentMoreT').textContent = startAll ? 'Згорнути' : `Показати всі · ${list.length}`;
     const cur = db.projects[db.current];
     $('#hCont').hidden = !cur;
     if (cur) $('#hContT').textContent = `Продовжити роботу · ${fileCount(cur)} ${filesWord(fileCount(cur))}`;
@@ -973,16 +1002,38 @@ img {
     renderAll(); persist();
   }
 
+  // видалення з головної: інші проєкти зберігають свою дату й порядок
+  function deleteFromStart(id){
+    const p = db.projects[id];
+    if (!p) return;
+    askModal('Видалити проєкт?', `<p>Проєкт <b>${esc(p.name)}</b> з усіма файлами буде видалено з браузера.</p>`, 'Видалити', () => {
+      delete db.projects[id];
+      if (proj.id === id) {
+        clearTimeout(saveTimer);
+        if (!Object.keys(db.projects).length) { const d = defaultProject('Мій сайт'); db.projects[d.id] = d; }
+        proj = Object.values(db.projects).sort((a, b) => (b.t || 0) - (a.t || 0))[0];
+        proj.dirs = proj.dirs || [];
+        db.current = proj.id;
+        restoreUi();
+        items = parseBody(getIndex()); sel = -1;
+      }
+      writeDb(); renderStart();
+      toast('Проєкт видалено');
+      return true;
+    }, true);
+  }
+
   // ---------- modal ----------
-  function askModal(title, html, okText, onOk){
+  function askModal(title, html, okText, onOk, danger = false){
     $('#modalTitle').textContent = title;
     $('#modalBody').innerHTML = html;
     $('#modalOk').textContent = okText;
+    $('#modalOk').classList.toggle('danger', danger);
     $('#modalCancel').hidden = okText === 'Зрозуміло';
     modalHandler = () => { if (onOk($('#modalBody')) !== false) closeModal(); };
     $('#modalBack').hidden = false;
     const first = $('#modalBody input, #modalBody select');
-    if (first) first.focus();
+    if (first) first.focus(); else if (danger) $('#modalOk').focus();
   }
   function infoModal(title, html){ askModal(title, html, 'Зрозуміло', () => true); }
   function closeModal(){ $('#modalBack').hidden = true; modalHandler = null; }
@@ -1337,6 +1388,7 @@ img {
     document.body.classList.add('on-start');
     $('#start').hidden = false;
     $('#workspace').hidden = true;
+    startAll = false;
     renderStart();
   }
   document.querySelectorAll('.modes button').forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
@@ -1358,7 +1410,10 @@ img {
   document.querySelectorAll('[data-start]').forEach(b => b.addEventListener('click', () => startDialog(b.dataset.start)));
   $('#homeBtn').addEventListener('click', showStart);
   $('#hCont').addEventListener('click', () => setMode(settings.lastMode || 'constructor'));
+  $('#recentMore').addEventListener('click', () => { startAll = !startAll; renderStart(); });
   $('#recent').addEventListener('click', e => {
+    const x = e.target.closest('[data-rmproj]');
+    if (x) return deleteFromStart(x.dataset.rmproj);
     const b = e.target.closest('[data-open]');
     if (!b) return;
     switchProject(b.dataset.open);
