@@ -51,7 +51,7 @@ button{cursor:pointer}
 .mc-ic{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:var(--panel2);color:var(--accent)}
 .mcard b{font-size:17px;color:var(--heading)}
 .mcard small{color:var(--muted);font-size:13.5px;line-height:1.45}
-.hero-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;max-width:520px}
+.hero-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
 .hero-links .btn{text-decoration:none}
 .hero-links .btn{padding:9px 14px;font-size:14px}
 .ln{opacity:0;animation:fadeIn .5s ease forwards;animation-delay:var(--d,0s)}
@@ -279,11 +279,6 @@ button{cursor:pointer}
         <button class="mcard" data-start="constructor"><span class="mc-ic"><svg class="ic"><use href="#i-blocks"/></svg></span><b>Конструктор</b><small>Збирай сторінку з готових блоків. Код створюється сам</small></button>
         <button class="mcard" data-start="code"><span class="mc-ic"><svg class="ic"><use href="#i-code"/></svg></span><b>Код</b><small>Пиши HTML, CSS і JavaScript і одразу бачиш результат</small></button>
       </div>
-      <div class="hero-links">
-        <a class="btn" href="https://whyuxavier.github.io/learn-web/" target="_blank" rel="noopener"><svg class="ic"><use href="#i-link"/></svg>Курс веб-програмування</a>
-        <a class="btn" href="https://vseosvita.ua/library/osnovy-veb-dyzainu-12-prezentatsii-do-urokiv-html-css-javascript-10-11-klas-1309148.html" target="_blank" rel="noopener"><svg class="ic"><use href="#i-link"/></svg>Презентації для уроків на Всеосвіті</a>
-        <button class="btn" id="hCont" hidden><svg class="ic"><use href="#i-clock"/></svg><span id="hContT">Продовжити роботу</span></button>
-      </div>
     </div>
     <svg class="hero-art" viewBox="0 0 420 300" role="img" aria-label="Редактор коду і готова сторінка поруч">
       <defs>
@@ -317,6 +312,11 @@ button{cursor:pointer}
     <h2>Ваші проєкти</h2>
     <div class="recent-grid" id="recent"></div>
     <button class="rmore" id="recentMore" aria-controls="recent" aria-expanded="false" hidden><span id="recentMoreT"></span><svg class="ic sm"><use href="#i-chevron"/></svg></button>
+    <div class="hero-links">
+      <button class="btn" id="hCont" hidden><svg class="ic"><use href="#i-clock"/></svg><span id="hContT">Продовжити роботу</span></button>
+      <a class="btn" href="https://whyuxavier.github.io/learn-web/" target="_blank" rel="noopener"><svg class="ic"><use href="#i-link"/></svg>Курс веб-програмування</a>
+      <a class="btn" href="https://vseosvita.ua/library/osnovy-veb-dyzainu-12-prezentatsii-do-urokiv-html-css-javascript-10-11-klas-1309148.html" target="_blank" rel="noopener"><svg class="ic"><use href="#i-link"/></svg>Презентації для уроків на Всеосвіті</a>
+    </div>
   </div>
 </section>
 
