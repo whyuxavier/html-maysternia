@@ -4,13 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HTML Майстерня</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23131315'/%3E%3Cpath d='M9 10l-5 6 5 6M23 10l5 6-5 6M18 8l-4 16' stroke='%2358d6a6' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23131315'/%3E%3Cpath d='M9 10l-5 6 5 6M23 10l5 6-5 6M18 8l-4 16' stroke='%23e0907c' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style>
-:root{--bg:#131315;--panel:#1b1b1e;--panel2:#242428;--line:#333338;--text:#e4e4e7;--muted:#8b8b94;--accent:#58d6a6;--blue:#a1a1aa;--danger:#ff6b81;--code-bg:#0f0f11;--code-text:#e4e4e7;--heading:#fff;--fs:14px}
-[data-theme="light"]{--bg:#f4f4f5;--panel:#ffffff;--panel2:#f0f0f2;--line:#d9d9de;--text:#202024;--muted:#6b6b75;--accent:#1fa77a;--code-bg:#fafafb;--code-text:#202024;--heading:#202024}
+:root{--bg:#131315;--panel:#1b1b1e;--panel2:#242428;--line:#333338;--text:#e4e4e7;--muted:#8b8b94;--accent:#e0907c;--on:#1c1d22;--blue:#a1a1aa;--danger:#ff6b81;--code-bg:#0f0f11;--code-text:#e4e4e7;--heading:#fff;--fs:14px}
+[data-theme="light"]{--bg:#f4f4f5;--panel:#ffffff;--panel2:#f0f0f2;--line:#d9d9de;--text:#202024;--muted:#6b6b75;--accent:#b04f38;--on:#fff;--code-bg:#fafafb;--code-text:#202024;--heading:#202024}
 *{box-sizing:border-box}
 [hidden]{display:none !important}
 html,body{margin:0;height:100%}
+html{accent-color:var(--accent)}
 body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px}
 button,select,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
@@ -23,20 +24,20 @@ button{cursor:pointer}
 .logo-mark{font-family:ui-monospace,Consolas,monospace;color:var(--accent)}
 .modes{display:flex;margin-left:auto;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:3px}
 .modes button{display:flex;align-items:center;gap:6px;background:none;border:none;padding:6px 14px;border-radius:7px;color:var(--muted)}
-.modes button[aria-pressed="true"]{background:var(--accent);color:#0b1714;font-weight:600}
+.modes button[aria-pressed="true"]{background:var(--accent);color:var(--on);font-weight:600}
 .on-start .modes,.on-start .menubar{visibility:hidden}
 .top-actions{display:flex;gap:8px;align-items:center}
 .ib{width:40px;height:36px;background:var(--panel2);border:1px solid var(--line);border-radius:8px;display:grid;place-items:center;color:var(--text);padding:0}
 .ib:hover{border-color:var(--accent)}
 .btn{display:inline-flex;align-items:center;gap:8px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 16px;color:var(--text)}
 .btn:hover{border-color:var(--accent)}
-.btn.pr{background:var(--accent);color:#0b1714;border-color:transparent;font-weight:600}
+.btn.pr{background:var(--accent);color:var(--on);border-color:transparent;font-weight:600}
 .btn.pr:hover{filter:brightness(1.08)}
 .btn.sm{padding:5px 9px;font-size:13px;border-radius:8px}
 
 /* start screen */
 .start{position:relative;overflow:hidden;min-height:calc(100vh - 56px)}
-.start::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(88,214,166,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(88,214,166,.08) 1px,transparent 1px);background-size:32px 32px;-webkit-mask-image:radial-gradient(ellipse at center top,#000 25%,transparent 75%);mask-image:radial-gradient(ellipse at center top,#000 25%,transparent 75%)}
+.start::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(224,144,124,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(224,144,124,.08) 1px,transparent 1px);background-size:32px 32px;-webkit-mask-image:radial-gradient(ellipse at center top,#000 25%,transparent 75%);mask-image:radial-gradient(ellipse at center top,#000 25%,transparent 75%)}
 .hero{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center;max-width:1100px;width:100%;margin:0 auto;padding:40px 24px 16px}
 .hero h1{font-size:44px;margin:0 0 12px;line-height:1.1;color:var(--heading)}
 .hero p{color:var(--muted);font-size:18px;line-height:1.55;max-width:460px;margin:0}
@@ -178,7 +179,7 @@ button{cursor:pointer}
 .hex-pop:hover{transform:scale(1.15)}
 .hints{position:absolute;z-index:5;margin:0;padding:4px;list-style:none;background:var(--code-bg);border:1px solid var(--accent);border-radius:8px;max-height:220px;overflow:auto;min-width:200px;font-family:ui-monospace,Consolas,monospace;font-size:13px}
 .hints li{padding:4px 8px;border-radius:5px;cursor:pointer;color:var(--code-text)}
-.hints li.on{background:var(--accent);color:#0b1714}
+.hints li.on{background:var(--accent);color:var(--on)}
 #preview{flex:1;min-height:300px;width:100%;border:none;background:#fff}
 #panePreview{padding:0;gap:0}
 
@@ -283,14 +284,14 @@ button{cursor:pointer}
     <svg class="hero-art" viewBox="0 0 420 300" role="img" aria-label="Редактор коду і готова сторінка поруч">
       <defs>
         <linearGradient id="heroG" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="#58d6a6"/>
-          <stop offset="1" stop-color="#a1a1aa"/>
+          <stop offset="0" stop-color="#e0907c"/>
+          <stop offset="1" stop-color="#efc0b2"/>
         </linearGradient>
       </defs>
       <rect x="8" y="24" width="244" height="262" rx="12" fill="#1b1b1e" stroke="#333338"/>
       <circle cx="26" cy="42" r="5" fill="#ff6b81"/>
       <circle cx="42" cy="42" r="5" fill="#ffb86c"/>
-      <circle cx="58" cy="42" r="5" fill="#58d6a6"/>
+      <circle cx="58" cy="42" r="5" fill="#8fd1bd"/>
       <g font-family="ui-monospace,Consolas,monospace" font-size="13">
         <text class="ln" style="--d:.2s" x="24" y="88"><tspan fill="#a1a1aa">&lt;section&gt;</tspan></text>
         <text class="ln" style="--d:.5s" x="36" y="114"><tspan fill="#a1a1aa">&lt;h1&gt;</tspan><tspan fill="#e4e4e7">Привіт!</tspan><tspan fill="#a1a1aa">&lt;/h1&gt;</tspan></text>
@@ -303,7 +304,7 @@ button{cursor:pointer}
         <rect x="280" y="50" width="116" height="20" rx="4" fill="#1a1a1a"/>
         <rect x="280" y="82" width="100" height="10" rx="3" fill="#9aa6b8"/>
         <rect x="280" y="100" width="84" height="10" rx="3" fill="#9aa6b8"/>
-        <rect x="280" y="128" width="72" height="26" rx="7" fill="#58d6a6"/>
+        <rect x="280" y="128" width="72" height="26" rx="7" fill="#e0907c"/>
         <rect x="280" y="170" width="116" height="78" rx="8" fill="url(#heroG)"/>
       </g>
     </svg>
@@ -474,13 +475,13 @@ img {
 .site{font-family:system-ui,sans-serif;color:#1a1a1a;background:#fff;padding:16px;border-radius:10px;min-height:200px;box-sizing:border-box}
 .cv-item{position:relative;border:2px dashed transparent;border-radius:8px;padding:2px;margin:2px 0;cursor:pointer}
 .cv-item:hover{border-color:#3b4a5c}
-.cv-item.sel{border:2px solid #58d6a6}
+.cv-item.sel{border:2px solid #e0907c}
 .cv-grip{position:absolute;left:-22px;top:50%;transform:translateY(-50%);width:16px;height:24px;display:grid;place-items:center;color:#8b8b94;cursor:grab;opacity:0;touch-action:none;border-radius:4px}
 .cv-grip svg{width:10px;height:16px;fill:currentColor}
 .cv-item:hover .cv-grip,.cv-item.sel .cv-grip{opacity:1}
 .cv-grip:hover{background:#e8e8ec}
 .cv-item.dragging{opacity:.45}
-.cv-item.drop-before::before,.cv-item.drop-after::after{content:"";position:absolute;left:0;right:0;height:3px;background:#58d6a6;border-radius:2px;z-index:2}
+.cv-item.drop-before::before,.cv-item.drop-after::after{content:"";position:absolute;left:0;right:0;height:3px;background:#e0907c;border-radius:2px;z-index:2}
 .cv-item.drop-before::before{top:-5px}
 .cv-item.drop-after::after{bottom:-5px}`;
 
