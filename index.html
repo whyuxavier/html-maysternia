@@ -47,8 +47,8 @@ button{cursor:pointer}
 .mcard .ic{width:28px;height:28px;color:var(--accent)}
 .mcard b{font-size:18px;color:var(--heading)}
 .hcont{width:100%;justify-content:center;margin-top:12px;padding:13px 16px;border-radius:14px;font-weight:600;background:none}
-.hlink{display:block;width:max-content;margin:28px auto 0;color:var(--muted);font-size:14.5px;text-underline-offset:4px}
-.hlink:hover{color:var(--accent)}
+.hlink{justify-content:center;margin-top:28px;padding:13px 16px;border-radius:14px;font-weight:600;text-decoration:none;display:flex}
+.hlink .ic{color:var(--accent)}
 #modalBody label.ch{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:8px;margin:6px 0;text-align:left;font-size:inherit}
 #modalBody label.ch input[type=radio]{width:auto;margin:0;flex:none}
 #recentBox{margin-top:32px}
@@ -277,7 +277,7 @@ button{cursor:pointer}
       <div class="recent-grid" id="recent"></div>
       <button class="rmore" id="recentMore" aria-controls="recent" aria-expanded="false" hidden><span id="recentMoreT"></span><svg class="ic sm"><use href="#i-chevron"/></svg></button>
     </div>
-    <a class="hlink" href="https://whyuxavier.github.io/learn-web/" target="_blank" rel="noopener">Курс веб-програмування</a>
+    <a class="btn hlink" href="https://whyuxavier.github.io/learn-web/" target="_blank" rel="noopener"><svg class="ic"><use href="#i-link"/></svg>Курс веб-програмування</a>
   </div>
 </section>
 
